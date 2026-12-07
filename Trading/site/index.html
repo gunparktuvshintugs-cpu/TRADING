@@ -660,6 +660,27 @@ body .kw{padding:3px 9px;border:1px solid #333;border-radius:2px;color:#fff;font
 @media(max-width:1320px){.hud .lvl{display:none}.tbb{min-width:25px;padding:0 3px}.tbb.t{min-width:24px;padding:0 2px}.gbtn{padding:0 5px;margin:0 3px 0 0}.srcb span[data-src]{padding:0 5px}}
 @media(max-width:1650px){.tb .sep{margin:0 1px}.gbtn{padding:0 6px}.srcb span[data-src]{padding:0 6px}}
 
+/* ---- language pill ---- */
+.lngb{display:flex;align-items:stretch;height:26px;margin:0 6px 0 0;padding:0;border:1px solid #333;border-radius:3px;background:#000;color:#888;font:600 9.5px var(--mono);letter-spacing:.07em;cursor:pointer;white-space:nowrap;flex-shrink:0;overflow:hidden}
+.lngb span{display:flex;align-items:center;padding:0 7px}
+.lngb span+span{border-left:1px solid #222}
+.lngb span.on{background:#fff;color:#000}
+.lngb:hover span:not(.on){color:#EDEDED}
+@media(max-width:1320px){.lngb span{padding:0 5px}}
+/* longer Mongolian labels: never break the layout */
+.nsteps li{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mn .modes a{white-space:nowrap}
+.mn .hstat small,.mn .hstat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.mn .dtabs button{white-space:nowrap}
+.mn .gcap,.mn .dsub,.mn .gsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn .pht{min-width:0}
+.mn .pht small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb.f1 .tbb .lb,.tb.f1 .hinst .lb,.tb.f1 .brand span{display:none}
+.tb.f2 .srcb .k,.tb.f2 .srcb em.lg,.tb.f2 .hud .lvl{display:none}
+.tb.f3 .modes a{padding:0 6px}.tb.f3 .modes a.on::after{left:4px;right:4px}.tb.f3 .gbtn{padding:0 5px;margin:0 3px 0 0}.tb.f3 .sep{margin:0 1px}.tb.f3 .lngb span,.tb.f3 .srcb span[data-src]{padding:0 4px}
+.tb.f4 .hud .hide-s{display:none}.tb.f4 .tbb{min-width:24px;padding:0 2px}.tb.f4 .tbb.t{min-width:22px;padding:0 2px}.tb.f4 #qSel{width:112px}
+.tb.f5 .brand{display:none}.tb.f5 .hud>*{padding:0 6px}.tb.f5 #qSel{width:92px}.tb.f5 .modes a{padding:0 4px;font-size:12px}
+
 /* ---- install app ---- */
 .hinst{display:flex;align-items:center;gap:5px;height:26px;padding:0 8px;margin-left:6px;border:1px solid #333;border-radius:3px;background:#000;color:#DDDDDD;font:600 9.5px var(--mono);letter-spacing:.07em;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .hinst:hover{background:#fff;color:#000;border-color:#fff}
@@ -678,6 +699,7 @@ body .kw{padding:3px 9px;border:1px solid #333;border-radius:2px;color:#fff;font
   <div class="brand"><svg viewBox="0 0 24 24" fill="none"><path d="M3 17 9 11l4 4 8-8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="7" r="2" fill="#FFFFFF"/></svg><span>Trading Lab <i>MONO</i></span></div>
   <nav class="modes" id="modes" aria-label="Mode"><a href="#terminal" data-v="terminal">Terminal</a><a href="#academy" data-v="academy">Academy</a><a href="#risk" data-v="risk">Risk Lab</a></nav>
   <button class="gbtn on" id="bGuide" aria-pressed="true" title="Guide mode: plain-English subtitles, hover explanations and a step-by-step helper">GUIDE: <b id="gst">ON</b></button>
+  <button class="lngb" id="bLang" data-noi18n><span data-lang="en">EN</span><span data-lang="mn">MN</span></button>
   <button class="srcb" id="bSrc" aria-label="Price source: live Binance or simulator"><span class="k">SOURCE</span><span data-src="live"><i class="sd"></i>LIVE<em class="lg">&nbsp;BINANCE</em></span><span data-src="sim">SIM<em class="lg">ULATOR</em></span></button><span class="offb" id="offB" hidden>OFFLINE SIM</span>
   <div class="tctl" id="tctl">
     <span class="sep"></span>
@@ -813,7 +835,7 @@ function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.im
 function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 function pStreak(n,q,k){let s=new Array(k).fill(0);s[0]=1;for(let t=0;t<n;t++){const ns=new Array(k).fill(0);for(let j=0;j<k;j++){if(!s[j])continue;ns[0]+=s[j]*(1-q);if(j+1<k)ns[j+1]+=s[j]*q}s=ns}return 1-s.reduce((a,b)=>a+b,0)}
 function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return(n<1.5?1:n<3?2:n<7?5:10)*p}
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
+function toast(m){const t=$('#toast');t.textContent=trMsg(m);t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
 function flash(){document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),650)}
 function fillR(el){const a=+el.min,b=+el.max;el.style.setProperty('--p',(b>a?(el.value-a)/(b-a)*100:0)+'%')}
 const paintR=(r=document)=>$$('input[type=range]',r).forEach(fillR);
@@ -825,7 +847,7 @@ const nin=(id,lab,val)=>`<label class="f">${lab}<input type="number" id="${id}" 
 const tl=(l,v,c='')=>`<div><small>${l}</small><b class="${c}">${v}</b></div>`;
 /* ============ state ============ */
 const LS='tlab.v3',START=10000,BLOW=5000,MM=.005;
-const DEF={xp:0,done:[],journal:[],balance:START,ruinPass:false,resets:0,tilt:0,guide:true,coach:true,drills:[],toured:false,src:'live',pos:[],ord:[],logs:[],cfg:{}};
+const DEF={xp:0,done:[],journal:[],balance:START,ruinPass:false,resets:0,tilt:0,guide:true,coach:true,drills:[],toured:false,src:'live',pos:[],ord:[],logs:[],cfg:{},lang:'mn'};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(LS)||localStorage.getItem('tlab.v2')||'{}'))}catch(e){S=Object.assign({},DEF)}
 function save(){if(window.__noSave)return;let x=null;try{x=packT()}catch(e){}if(x)Object.assign(S,x);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 /* ============ curriculum: 10 lessons · 4 stages ============ */
@@ -1020,7 +1042,7 @@ LAB.candle={h:()=>`${seg('cnP',Object.entries(CPAT).map(([k,v])=>[k,v[0]]),'clim
   <rect x="${cx-bw/2}" y="${Y(Math.max(o,c))}" width="${bw}" height="${Math.max(2,Math.abs(Y(o)-Y(c)))}" fill="${upc?'#089981':'#F23645'}" stroke="${upc?'#089981':'#F23645'}" stroke-width="1.5"/>
   ${[['High',hi,1],['Low',lo,1],['Open',o,0],['Close',c,0]].map(([k,v,rt])=>`<text x="${rt?cx+bw/2+10:cx-bw/2-10}" y="${Y(v)+(k==='Open'&&Math.abs(Y(o)-Y(c))<14?(o>c?-6:12):k==='Close'&&Math.abs(Y(o)-Y(c))<14?(c>=o?-6:12):4)}" fill="${k==='Close'?'#fff':'#888'}" font-size="10.5" ${MONO} text-anchor="${rt?'start':'end'}">${k} ${v.toFixed(2)}</text>`).join('')}`;
   $('#cnTv',r).textContent=sec+' s of 60';
-  $('#cnK',r).innerHTML=tl('Open',fx(o))+tl('High',fx(hi))+tl('Low',fx(lo))+tl('Close',fx(c),upc?'pos':'neg')+tl('Candle',upc?'White · up':'Gray · down',upc?'pos':'neg');
+  $('#cnK',r).innerHTML=tl('Open',fx(o))+tl('High',fx(hi))+tl('Low',fx(lo))+tl('Close',fx(c),upc?'pos':'neg')+tl('Candle',upc?'Green · up':'Red · down',upc?'pos':'neg');
   $('#cnR',r).textContent=sec>=60?CPAT[pat][2]:'Still forming: the close is not final until the time is up. Keep sliding.'};
   segBind(r,'cnP',v=>{pat=v;up();api.step(2)});$('#cnT',r).addEventListener('input',()=>{up();api.step(1)});up()}};
 const SPM={EURUSD:['EUR/USD',1.085,.00007,5],BTC:['BTC/USDT',67000,.00012,1],MEME:['SOL/MEME',.00042,.008,null]};
@@ -1040,7 +1062,7 @@ LAB.bracket={h:()=>`<div class="fig" style="height:240px"><svg id="bkSvg"></svg>
   ${Y(0)-Y(td)>16?`<text x="48" y="${(Y(td)+Y(0))/2+4}" fill="#fff" font-size="12">reward ${fx(rr,1)}R</text>`:''}${Y(-sd)-Y(0)>16?`<text x="48" y="${(Y(0)+Y(-sd))/2+4}" fill="#aaa" font-size="12">risk 1R</text>`:''}`;
   const res10=4*rr-6;$('#bkSv',r).textContent=sd.toFixed(1)+'% · '+money(risk,0);$('#bkTv',r).textContent=td.toFixed(1)+'% · '+money(rew,0);
   $('#bkK',r).innerHTML=tl('Risk (1R)',money(risk,0),'neg')+tl('Reward',money(rew,0),'pos')+tl('Reward : risk',fx(rr,2)+'R',rr>=2?'pos':rr<1?'neg':'')+tl('Win rate needed to break even',fx(be,0)+'%');
-  $('#bkN',r).innerHTML=`On a $10,000 position. Win only 4 trades out of 10 at this ratio → <b class="${cls(res10)}">${sgn(res10,1,'R')}</b> (${sgnMoney(res10*risk)}). ${rr>=2?'A 2R+ target lets you be wrong most of the time and still grow.':'Small targets need a very high win rate. Try a target at least 2× the stop.'}`;
+  $('#bkN',r).innerHTML=LANG==='mn'?`$10,000-ын позиц дээр. Энэ харьцаагаар 10 арилжаанаас ердөө 4-т нь ялбал → <b class="${cls(res10)}">${sgn(res10,1,'R')}</b> (${sgnMoney(res10*risk)}). ${rr>=2?'2R+ target нь ихэнхдээ буруу байсан ч өсөх боломж өгнө.':'Жижиг target маш өндөр ялалтын хувь шаарддаг. Target-ыг stop-оос дор хаяж 2 дахин хол тавьж үз.'}`:`On a $10,000 position. Win only 4 trades out of 10 at this ratio → <b class="${cls(res10)}">${sgn(res10,1,'R')}</b> (${sgnMoney(res10*risk)}). ${rr>=2?'A 2R+ target lets you be wrong most of the time and still grow.':'Small targets need a very high win rate. Try a target at least 2× the stop.'}`;
   if(e)api.step(rr>=2?2:1)};$$('input',r).forEach(i=>i.addEventListener('input',up));up()}};
 LAB.sizing={h:()=>`<div class="cols"><div>${sl('szR','Risk per trade (% of account)',.25,10,.25,5)}${sl('szS','Stop distance (% from entry)',.25,10,.25,2)}</div><div>${nin('szA','Account ($)',10000)}<p class="note" style="margin-top:8px">Size = money at risk ÷ stop distance. The wider the stop, the smaller the position.</p></div></div><div class="tele" id="szK"></div><div class="fig" style="height:190px;margin-top:14px"><svg id="szSvg"></svg></div><p class="note" id="szN"></p>`,
  init(r){const up=e=>{const R=+$('#szR',r).value,sd=+$('#szS',r).value,A=Math.max(+$('#szA',r).value||0,0),risk=A*R/100,pos=risk/(sd/100),lev=A?pos/A:0,s=$('#szSvg',r),W=s.clientWidth||600,H=190,X=k=>44+k/10*(W-64),Y=v=>10+(1-v)*(H-30),cur=[],one=[];
@@ -1050,7 +1072,7 @@ LAB.sizing={h:()=>`<div class="cols"><div>${sl('szR','Risk per trade (% of accou
   <text x="${W-20}" y="${Y(a1)-8}" fill="#888" font-size="10.5" text-anchor="end">1% rule</text><text x="${X(10)}" y="${H-4}" fill="#5C5C5C" font-size="10" text-anchor="end" ${MONO}>losses in a row → 10</text>`;
   $('#szRv',r).textContent=R+'%';$('#szSv',r).textContent=sd+'%';
   $('#szK',r).innerHTML=tl('Money at risk',money(risk,0),R>2?'neg':'pos')+tl('Position size',money(pos,0))+tl('Works out as leverage',fx(lev,2)+'×',lev>5?'amb':'')+tl('After 10 straight losses',money(A*after,0),after<.8?'neg':'');
-  $('#szN',r).innerHTML=`Ten losses in a row happen to every trader. At <b>${R}%</b> per trade they leave <b>${fx(after*100,0)}%</b> of the account, and you would need <b class="${need_>25?'neg':''}">+${fx(need_,0)}%</b> just to get back. At 1%: ${fx(a1*100,0)}% left, +${fx((1/a1-1)*100,0)}% to recover.`;
+  $('#szN',r).innerHTML=LANG==='mn'?`Арван дараалсан алдагдал трейдер бүрт тохиолддог. Арилжаа тутамд <b>${R}%</b> эрсдэвэл данснаас <b>${fx(after*100,0)}%</b> үлдэж, буцаж гарахын тулд <b class="${need_>25?'neg':''}">+${fx(need_,0)}%</b> хэрэгтэй болно. 1%-иар бол ${fx(a1*100,0)}% үлдэж, нөхөхөд +${fx((1/a1-1)*100,0)}% хангалттай.`:`Ten losses in a row happen to every trader. At <b>${R}%</b> per trade they leave <b>${fx(after*100,0)}%</b> of the account, and you would need <b class="${need_>25?'neg':''}">+${fx(need_,0)}%</b> just to get back. At 1%: ${fx(a1*100,0)}% left, +${fx((1/a1-1)*100,0)}% to recover.`;
   if(e)api.step(R<=1?2:1)};$$('input',r).forEach(i=>i.addEventListener('input',up));up()}};
 LAB.spotperp={h:()=>`<div class="cols"><div>${sl('spX','Price move after you buy',-60,60,1,-12)}${sl('spL','Leverage on the perp',1,50,1,10)}</div><div>${sl('spD','Days held',1,60,1,7)}<p class="note" style="margin-top:4px">Funding assumed at +0.01% every 8 hours: longs pay shorts.</p></div></div><div id="spRows" class="sprows"></div><div class="tele" id="spK2"></div>`,
  init(r){const up=e=>{const mv=+$('#spX',r).value,Lv=+$('#spL',r).value,d=+$('#spD',r).value,fd=.03*d*Lv,fuse=(1/Lv-MM)*100,liqL=Lv>1&&mv<=-fuse,liqS=mv>=fuse;
@@ -1174,7 +1196,7 @@ function genDrill(sc){const r=rng(sc.seed),k=sc.tf/sc.base,sk=Math.sqrt(k);let p
   out.push({o,c,h:Math.max(o,c)*(1+Math.abs(gauss(r))*vv*.5),l:Math.min(o,c)*(1-Math.abs(gauss(r))*vv*.5),v:1+Math.abs(ret)/vv*.8+r()*.4});p=c}}
  return out}
 function mkDrill(sc){const src=genDrill(sc),bms=sc.base*1000,k=sc.tf/sc.base,t0=Math.floor(Date.now()/(sc.tf*1000))*sc.tf*1000-sc.start*sc.tf*1000;src.forEach((b,i)=>b.t=t0+i*bms);
- const st=sc.start*k,rev=src.slice(0,st).map(b=>Object.assign({},b)),s={id:'DRILL',sym:sc.sym,cl:'Scenario',d:sc.d,sp:sc.sp,fee:sc.fee,cs:sc.cs,dl:sc.dl,spot:sc.spot,desc:sc.name+' · scripted replay'};
+ const st=sc.start*k,rev=src.slice(0,st).map(b=>Object.assign({},b)),s={id:'DRILL',sym:sc.sym,cl:'Scenario',d:sc.d,sp:sc.sp,fee:sc.fee,cs:sc.cs,dl:sc.dl,spot:sc.spot,desc:sc.name+ML(' · scripted replay',' · скрипттэй дахин тоглолт')};
  const D={id:'DRILL',s,sc,drill:1,k,src,next:st,open:false,el:0,lf:0,path:null,comp:sc.tf/60,base:sc.base,tfs:TFL.filter(tf=>TFS[tf]>=sc.base),tf:{},ticks:[],spm:1,boost:1,mid:rev[st-1].c,tick:0,tt:rev[st-1].t+bms-1,ended:false,run0:S.journal.length};
  for(const tf of D.tfs)D.tf[tf]=TFS[tf]===sc.base?rev:agg(rev,TFS[tf]*1000);return D}
 function mkPath(s){const bull=s.c>=s.o,a=.22+Math.random()*.15,b=.58+Math.random()*.15;return[[0,s.o],[a,bull?s.l:s.h],[b,bull?s.h:s.l],[1,s.c]]}
@@ -1278,7 +1300,7 @@ function realityHTML(o,R){const r=Math.min(o.riskPct,100),hlf=r<=0?Infinity:r>=5
  <div class="tele">${tl('Losses to halve account',hlf===Infinity?'∞':hlf,hlf<10?'neg':'')}${tl('After 8 straight losses','−'+fx(k8,1)+'%','neg')}${tl('Gain to recover',need_===Infinity?'∞':'+'+fx(need_,0)+'%','amb')}</div>
  <p class="note">Coin-flip odds alone: a 6-loss streak shows up in ${fx(p6,0)}% of 100-trade runs, an 8-loss streak in ${fx(p8,0)}%. Streaks are guaranteed. Size decides whether you survive them.</p>
  <div class="mact"><button class="btn cyan" data-act="fix">Fix the order</button><button class="btn" data-act="force">Send it anyway · −20 XP · +tilt</button></div>`}
-function modal(h,alarm){const b=$('#mbox');b.innerHTML=h;b.className='mbox'+(alarm?' alarm':'');$('#modal').hidden=false;const f=b.querySelector('button');f&&f.focus()}
+function modal(h,alarm){const b=$('#mbox');b.innerHTML=trMsg(h);b.className='mbox'+(alarm?' alarm':'');$('#modal').hidden=false;const f=b.querySelector('button');f&&f.focus()}
 function closeModal(){$('#modal').hidden=true}
 function dismissModal(){closeModal();T.pend=null;if(T.resume){T.resume=false;startLive()}}
 function placeOrder(spec,force){const F=F_(spec.fid);if(!F||F.ended){toast('Scenario finished: replay it or pick another market');return}
@@ -1328,10 +1350,10 @@ function closePos(p,price,reason,frac=1,silent){if(!T.pos.includes(p))return;con
  say(net>=0?'g':'r',`#${p.tk} ${s.sym} ${reason} @ ${fpS(s,price)} · ${sgnMoney(net)}${R!==null?` · ${sgn(R,2,'R')}`:''} · grade <b>${gr.g}</b>${disc?' · +30 XP for process':''}`);
  G_('close',t,p);if(net<0&&bal0>0&&Math.abs(net)/bal0>.05)flash();save();renderHud();checkGates();if(!silent)mentorClose(t,gr,bal0>0?net/bal0*100:0,p);renderDock(true);if(T.ordOpen)updOrd();need();if(S.balance<BLOW&&!T.pos.length)blown()}
 function autopsy(t,gr,acc){const c=GC[gr.g],verdict=gr.g<='B'&&t.pnl<0?'Good loss. Process was right; the outcome is noise.':gr.g<='B'?'Clean execution. Repeat this a thousand times.':t.pnl>0?'Lucky win. Repeat this process and the math eventually collects.':'Process and outcome both failed. Fix the process first.';
- const a=$('#aut');a.hidden=false;clearTimeout(autopsy.h);autopsy.h=setTimeout(()=>{if(!a.matches(':hover'))a.hidden=true},20000);a.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:12px"><span class="lbl"><b>Autopsy · #${t.tk} ${t.sc}</b></span><button class="btn sm ghost" data-x aria-label="Close autopsy">${ic('x')}</button></div>
+ const a=$('#aut');a.hidden=false;clearTimeout(autopsy.h);autopsy.h=setTimeout(()=>{if(!a.matches(':hover'))a.hidden=true},20000);a.innerHTML=trMsg(`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:12px"><span class="lbl"><b>Autopsy · #${t.tk} ${t.sc}</b></span><button class="btn sm ghost" data-x aria-label="Close autopsy">${ic('x')}</button></div>
  <div class="ag"><div class="grade" style="color:${c};background:${c}22">${gr.g}</div><div><div class="m" style="font-size:22px;font-weight:700"><span class="${cls(t.pnl)}">${money(t.pnl)}</span></div><div class="mut" style="font-size:12.5px">${t.reason} · process ${gr.sc}/100</div></div></div>
  ${gr.rows.map(([l,v,m])=>`<div class="arow"><span>${l}</span><div class="bb"><i style="width:${v/m*100}%;background:${v===m?'#FFFFFF':v?'#BBBBBB':'#888888'}"></i></div><b>${v}/${m}</b></div>`).join('')}
- <div class="tele" style="grid-template-columns:repeat(2,1fr)">${tl('Result',t.R===null?'no stop':sgn(t.R,2,'R'),cls(t.R||0))+tl('Account',sgn(acc,2,'%'),cls(acc))+tl('Max adverse (MAE)',t.mae===null?'—':'−'+fx(t.mae,2)+'R')+tl('Max favorable (MFE)',t.mfe===null?'—':'+'+fx(t.mfe,2)+'R')}</div><p class="note" style="color:${c}">${verdict}</p>`}
+ <div class="tele" style="grid-template-columns:repeat(2,1fr)">${tl('Result',t.R===null?'no stop':sgn(t.R,2,'R'),cls(t.R||0))+tl('Account',sgn(acc,2,'%'),cls(acc))+tl('Max adverse (MAE)',t.mae===null?'—':'−'+fx(t.mae,2)+'R')+tl('Max favorable (MFE)',t.mfe===null?'—':'+'+fx(t.mfe,2)+'R')}</div><p class="note" style="color:${c}">${verdict}</p>`)}
 $('#aut').addEventListener('click',e=>{if(e.target.closest('[data-x]'))$('#aut').hidden=true});
 function blown(){stopPlay();document.body.classList.add('blown');const J=S.journal,rk=J.filter(t=>!t.disc),rkp=rk.reduce((a,t)=>a+t.pnl,0);
  modal(`<h2 class="neg">${ic('skull')}Account blown</h2><p class="lead">Balance <b>${money(S.balance)}</b>, down ${fx((1-S.balance/START)*100,1)}%. A prop desk would have cut you at −10%.</p><div class="tele">${tl('Reckless trades',rk.length,'neg')}${tl('P&L from rule breaks',money(rkp),cls(rkp))}${tl('Gain to recover','+'+fx((START/Math.max(S.balance,1)-1)*100,0)+'%','amb')}</div>
@@ -1364,7 +1386,7 @@ $('#mwTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mw]');
 function drawTicks(){const c_=$('#tkc'),F=AF();if(!c_||!c_.clientWidth)return;const W=c_.clientWidth,H=c_.clientHeight,dpr=devicePixelRatio||1,s=F.s,tk=F.ticks;
  $('#tkHead').innerHTML=`<b>${s.sym}</b><span>Bid <b style="color:#FFFFFF">${fpS(s,bidOf(F))}</b></span><span>Ask <b style="color:#8C8C8C">${fpS(s,askOf(F))}</b></span><span>${tk.length} ticks</span>`;
  if(c_.width!==Math.round(W*dpr)||c_.height!==Math.round(H*dpr)){c_.width=Math.round(W*dpr);c_.height=Math.round(H*dpr)}const c=c_.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
- c.font='10px "JetBrains Mono",monospace';c.textBaseline='middle';if(tk.length<2){c.fillStyle='#888888';c.fillText(T.live?'Collecting ticks…':'Press play to stream ticks',10,H/2);return}
+ c.font='10px "JetBrains Mono",monospace';c.textBaseline='middle';if(tk.length<2){c.fillStyle='#888888';c.fillText(T.live?ML('Collecting ticks…','Тик цуглуулж байна…'):ML('Press play to stream ticks','Тик урсгахын тулд ▶ дар'),10,H/2);return}
  let lo=Infinity,hi=-Infinity;for(const[b,a]of tk){if(b<lo)lo=b;if(a>hi)hi=a}const pd=(hi-lo)*.12||hi*1e-4;lo-=pd;hi+=pd;const AXW=58,X=i=>4+i/(tk.length-1)*(W-AXW-8),Y=v=>6+(hi-v)/(hi-lo)*(H-12);
  c.strokeStyle='rgba(34,34,34,.8)';c.fillStyle='#888888';for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3,yy=Math.round(Y(v))+.5;c.beginPath();c.moveTo(0,yy);c.lineTo(W-AXW,yy);c.stroke();c.fillText(fpS(s,v),W-AXW+4,yy)}
  for(const[j,col]of[[0,'#FFFFFF'],[1,'#888888']]){c.strokeStyle=col;c.lineWidth=1.3;c.beginPath();tk.forEach((q,i)=>{i?c.lineTo(X(i),Y(q[j])):c.moveTo(X(i),Y(q[j]))});c.stroke()}c.lineWidth=1}
@@ -1461,7 +1483,7 @@ function liveDock(){const a=acct(),ml=a.margin?a.level:null,set=(id,v,c)=>{const
  for(const o of T.ord){const e=$('#pq'+o.tk);if(e){const F=F_(o.fid);e.textContent=fpS(F.s,o.dir>0?askOf(F):bidOf(F))}}}
 function renderDock(full){const n=T.pos.length+T.ord.length;$('#dtabs [data-tab=trade]').textContent='Trade'+(n?` (${n})`:'');$$('#dtabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===T.tab));
  if(!full){if(T.tab==='trade')liveDock();else if(T.tab==='calendar')liveCal();return}
- const D=$('#dbody');D.innerHTML=T.tab==='trade'?tradeHTML():T.tab==='exposure'?expHTML():T.tab==='history'?histHTML():T.tab==='calendar'?calHTML():T.feed.length?`<ol class="feed log">${T.feed.map(f=>`<li class="${f.t}"><span class="m dim">${f.ts}</span> ${f.m}</li>`).join('')}</ol>`:'<div class="empty">Journal is empty.</div>';
+ const D=$('#dbody');D.innerHTML=T.tab==='trade'?tradeHTML():T.tab==='exposure'?expHTML():T.tab==='history'?histHTML():T.tab==='calendar'?calHTML():T.feed.length?`<ol class="feed log">${T.feed.map(f=>`<li class="${f.t}"><span class="m dim">${f.ts}</span> ${trMsg(f.m)}</li>`).join('')}</ol>`:'<div class="empty">Journal is empty.</div>';
  if(T.tab==='trade')liveDock();renderNow(true)}
 const einp=(id,tk,v,s)=>`<input type="number" step="any" id="${id}${tk}" value="${v===null?'':fpS(s,v)}" placeholder="none" aria-label="${id}">`;
 function tradeHTML(){const acc=`<div class="acct"><span><span data-term="balance">Balance:</span><b id="acB"></b></span><span><span data-term="equity">Equity:</span><b id="acE"></b></span><span><span data-term="pl">Floating P/L:</span><b id="acP"></b></span><span><span data-term="margin">Margin:</span><b id="acM"></b></span><span><span data-term="freemargin">Free Margin:</span><b id="acF"></b></span><span><span data-term="marginlevel">Margin Level:</span><b id="acL"></b></span><span class="mlv" title="Margin level · stop-out at 50%"><i id="acBar"></i></span><span><span data-term="tilt">Tilt:</span><b id="acT"></b></span></div>`;
@@ -1734,7 +1756,7 @@ function route(){let h=location.hash.slice(1);if(h==='journal')h='risk';if(!['ac
  if(h==='risk'){renderLicense();if(!rlBuilt){renderSizer();renderRuin();rlBuilt=true;roMC.observe($('#ruin .mc'))}requestAnimationFrame(drawMC);renderJournal();if(!roJ.on){roJ.observe($('#jr'));roJ.on=1}}}
 addEventListener('hashchange',route);
 $('#bWipe').onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Click again: wipes XP, lessons, journal, balance';return}
- try{localStorage.removeItem(LS)}catch(_){}S=Object.assign({},DEF,{done:[],journal:[],drills:[]});b.dataset.arm='';b.textContent='Reset all progress';cur=null;curTr=0;ACT=null;Object.keys(QS).forEach(k=>delete QS[k]);Object.keys(LT).forEach(k=>delete LT[k]);
+ try{localStorage.removeItem(LS)}catch(_){}S=Object.assign({},DEF,{done:[],journal:[],drills:[],lang:LANG});b.dataset.arm='';b.textContent='Reset all progress';cur=null;curTr=0;ACT=null;Object.keys(QS).forEach(k=>delete QS[k]);Object.keys(LT).forEach(k=>delete LT[k]);
  T.pos=[];T.ord=[];T.marks={};T.coolUntil=0;document.body.classList.remove('blown');if(T.fid==='SOLMEME'||(DR&&locked(DR.sc)))switchFeed('BTCUSDT');
  renderHud();refreshLocks();renderLicense();renderJournal();renderDock(true);say('c','Progress wiped. Back to $10,000 and zero XP.');toast('Wiped. Back to zero.');setGuide(S.guide);paintCoach();paintTb()};
 
@@ -1817,7 +1839,7 @@ function setGuide(on){S.guide=!!on;save();document.body.classList.toggle('guide'
 const CO={lines:[],last:0,ri:0,keys:{}};
 function coach(m,hot,key){if(key){const now=performance.now();if(CO.keys[key]&&now-CO.keys[key]<8000)return;CO.keys[key]=now}CO.lines.unshift({m,hot:!!hot,ts:hms(CLK.t*1000)});if(CO.lines.length>3)CO.lines.length=3;if(hot)CO.last=performance.now();paintCoach()}
 function paintCoach(){const c=$('#coach');c.hidden=!S.coach;if(!S.coach)return;
- c.innerHTML=`<div class="coh"><span class="nk">COACH</span><i class="live"></i><span class="mut">explains what is happening, as it happens</span><button class="ab" data-cx title="Turn the coach off" aria-label="Turn the coach off">${ic('x')}</button></div><ul>${CO.lines.length?CO.lines.map((l,i)=>`<li class="${i===0?'n':''} ${l.hot?'h':''}"><span class="m dim">${l.ts}</span>${l.m}</li>`).join(''):'<li class="n">Press ▶ and I will narrate the market for you.</li>'}</ul>`}
+ c.innerHTML=`<div class="coh"><span class="nk">COACH</span><i class="live"></i><span class="mut">explains what is happening, as it happens</span><button class="ab" data-cx title="Turn the coach off" aria-label="Turn the coach off">${ic('x')}</button></div><ul>${CO.lines.length?CO.lines.map((l,i)=>`<li class="${i===0?'n':''} ${l.hot?'h':''}"><span class="m dim">${l.ts}</span>${trMsg(l.m)}</li>`).join(''):'<li class="n">Press ▶ and I will narrate the market for you.</li>'}</ul>`}
 $('#coach').addEventListener('click',e=>{if(e.target.closest('[data-cx]'))setCoach(false)});
 function setCoach(on){S.coach=!!on;save();paintCoach();paintTb();if(S.coach&&!CO.lines.length)coach('Coach on. I will explain what happens on this chart in plain English.',1)}
 function emaLast(a,N){if(a.length<N)return NaN;let e=0;for(let i=0;i<N;i++)e+=a[i];e/=N;const k=2/(N+1);for(let i=N;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
@@ -1929,7 +1951,7 @@ function nowAdvice(){const F=AF(),a=acct();
 function renderNow(force){const el=$('#now');if(!el)return;const now=performance.now();if(!force&&now-NOW.t<500)return;NOW.t=now;let h='';
  if(ACT){const l=L.find(x=>x.id===ACT.k),D=DRL[ACT.k],fi=ACT.done.indexOf(false),all=fi<0;
   h=`<span class="nk">${all?'DRILL COMPLETE':'LESSON '+(L.indexOf(l)+1)+' DRILL'}</span><b class="nt">${l.t}</b><ol class="ntasks">${D.tasks.map((t,i)=>`<li class="${ACT.done[i]?'ok':i===fi?'cur':''}"><i>${ACT.done[i]?'✓':i+1}</i><span>${t[0]}</span></li>`).join('')}</ol><span class="nact">${all?`<button class="btn sm cyan" data-now="ckpt">Checkpoint ${ic('arrow')}</button>`:''}<button class="btn sm" data-now="lesson" title="Read the lesson in the Academy">Lesson</button><button class="btn sm ghost" data-now="exit" title="Stop tracking this drill">Exit drill</button></span>`}
- else if(S.guide){const[st,m,sel]=nowAdvice();h=`<span class="nk">WHAT SHOULD I DO RIGHT NOW?</span><ol class="nsteps">${['Place a trade','Set a stop-loss','Manage risk'].map((x,i)=>`<li class="${i<st?'ok':i===st?'cur':''}">${i+1} · ${x}</li>`).join('')}</ol><span class="nmsg">${m}</span>${sel?`<button class="btn sm" data-now="show" data-sel="${sel}" title="Highlight where to look">Show me</button>`:''}`}
+ else if(S.guide){const[st,m,sel]=nowAdvice();h=`<span class="nk">WHAT SHOULD I DO RIGHT NOW?</span><ol class="nsteps">${['Place a trade','Set a stop-loss','Manage risk'].map((x,i)=>`<li class="${i<st?'ok':i===st?'cur':''}">${i+1} · ${x}</li>`).join('')}</ol><span class="nmsg">${trMsg(m)}</span>${sel?`<button class="btn sm" data-now="show" data-sel="${sel}" title="Highlight where to look">Show me</button>`:''}`}
  el.classList.toggle('off',!h);if(h!==NOW.h){NOW.h=h;el.innerHTML=h;need()}}
 $('#now').addEventListener('click',e=>{const b=e.target.closest('[data-now]');if(!b)return;const a=b.dataset.now;
  if(a==='show')pointAt(b.dataset.sel);else if(a==='exit')exitDrill();
@@ -1947,7 +1969,7 @@ const TOUR=[
  ['#now','What should I do right now?','This bar always tells you the next sensible step: place a trade, set a stop-loss, manage the risk. During a lesson drill it lists your tasks.'],
  ['#dock','Toolbox','Your <b>Balance</b> and <b>Equity</b>, open trades with live profit, the History of closed trades, the news Calendar and a Journal of everything that happened.'],
  ['#nav','Navigator','Start the 10 Academy drills, switch chart indicators on or off, and replay famous market situations.'],
- ['#bGuide','Guide mode','With GUIDE on, hover any dotted-underlined word for a plain-English explanation with an example. Switch it off when you feel confident. The speech-bubble button turns the Coach on or off.'],
+ ['#bGuide','Guide mode','With GUIDE on, hover any dotted-underlined word for a plain-English explanation with an example. Switch it off when you feel confident. The speech-bubble button turns the Coach on or off. The EN | MN pill switches the language.'],
  ['#modes a[data-v=academy]','Start learning','The Academy has 10 short lessons in 4 stages. Begin with Lesson 1: How Price Moves & Candles.']];
 let TI=-1;
 function tour(i){const tEl=$('#tour');if(i<0||i>=TOUR.length){tEl.hidden=true;TI=-1;if(!S.toured){S.toured=true;save()}return}
@@ -2066,7 +2088,7 @@ function mentorClose(t,gr,acc,p){const sc=gr.sc,g=sc>=97&&t.pnl>=0?'A+':gr.g,rr=
  const verdict=t.pnl<0&&'AB'.includes(gr.g)?'Good loss: right process, unlucky outcome.':t.pnl>0&&'DF'.includes(gr.g)?'Lucky win: the process would lose over time.':'';
  MT.t=[t,gr,acc];MT.p=null;
  mentorShow(`Closed #${t.tk} ${t.sc} · <span class="${cls(t.pnl)}">${sgnMoney(t.pnl)}</span>`,g,pts.slice(0,2),`<button class="btn sm" data-maut>Full autopsy</button>`,16000,verdict)}
-function mentorShow(head,g,pts,act,ms,note){const m=$('#mentor'),gc=g.startsWith('A')?'g0':g==='B'?'g1':g==='C'?'g2':'g3';$('#aut').hidden=true;
+function mentorShow(head,g,pts,act,ms,note){head=trMsg(head);pts=pts.map(([o,t])=>[o,trMsg(t)]);note=note&&trMsg(note);act=act&&trMsg(act);const m=$('#mentor'),gc=g.startsWith('A')?'g0':g==='B'?'g1':g==='C'?'g2':'g3';$('#aut').hidden=true;
  m.innerHTML=`<div class="mh"><span>MENTOR FEEDBACK</span><button class="mx" data-mx aria-label="Close mentor feedback">${ic('x')}</button></div>
  <div class="mg"><div class="gr ${gc}" aria-label="Grade ${g}">${g}</div><div class="mt">${head}</div></div>
  <ul>${pts.map(([ok,txt])=>`<li class="${ok?'ok':'no'}"><i>${ok?'✓':'✕'}</i><span>${txt}</span></li>`).join('')}</ul>${note?`<p class="mnote">${note}</p>`:''}${act?`<div class="ma">${act}</div>`:''}`;
@@ -2116,6 +2138,561 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#saveMenu').hidd
 $('#bSrc').addEventListener('click',()=>setSrc(S.src==='live'&&BN.state!=='offline'?'sim':'live'));
 $('.mwsrc').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b)setSrc(b.dataset.src)});
 
+/* ============ i18n · EN | MN (Mongolian) ============ */
+let LANG=S.lang==='en'?'en':'mn';
+function ML(en,mn){return LANG==='mn'?mn:en}
+const MN={};
+MN.L={
+ c1:{t:'Үнэ хэрхэн хөдөлдөг ба лаан график',cap:'Хэв маягаа сонгоод цагийг урагш гулсуул: тик бүр лааг хэрхэн бүтээж буйг хараарай.',
+  e:'Худалдан авагч, худалдагч хоёр шинэ үнэ дээр тохиролцох бүрт үнэ хөдөлдөг. Лаа бол тэр "олс таталт"-ын нэг зурган хураангуй.',
+  learn:['Арилжаа бүрт нэг худалдан авагч, нэг худалдагч хэрэгтэй. <b>Авах</b> гэсэн хүн олон байвал тэд илүү өндөр үнэ санал болгох хэрэгтэй болж, үнэ өсдөг. Худалдагчид яарвал бага үнийг зөвшөөрч, үнэ унадаг.',
+   '<b>Лаа</b> (candle) нэг хугацааны хэсгийг дөрвөн тоонд багтаадаг: <b>Open</b> (нээлтийн үнэ), <b>High</b> (хамгийн өндөр), <b>Low</b> (хамгийн нам), <b>Close</b> (хаалтын үнэ). M1 цагийн хүрээнд лаа бүр 1 минут, H1 дээр 1 цаг.',
+   '<b>Ногоон</b> лаа нээснээсээ өндөр хаагдсан: тэр хугацаанд худалдан авагчид яллаа. <b>Улаан</b> лаа доогуур хаагдсан: худалдагчид яллаа. Нимгэн шугамууд (<b>сүүл</b>, wick) үнэ буцаж түлхэгдэхээсээ өмнө хэр хол явсныг харуулна.'],
+  quiz:[{q:'Лаа 100-д нээгдээд 106 хүртэл огцом өсөөд, 101-д хаагдлаа. Энэ лаа ямар харагдах вэ?',o:['Сүүлгүй, өндөр ногоон бие','Дээшээ урт сүүлтэй, жижиг ногоон бие','Улаан бие: доогуур хаагдсан'],w:'Хаалт (101) нээлтээс (100) дээгүүр тул ногоон. 106 хүртэл гараад буцаж зарагдсан нь дээшээ урт сүүл үлдээдэг: энэ бол няцаалт (rejection).'}]},
+ c2:{t:'Bid/Ask ба Спред',cap:'Зах зээлээ сольж, "Мэдээний мөч"-ийг туршаад хоёр үнийн хоорондох зай хэрхэн өөрчлөгдөхийг хараарай.',
+  e:'Үргэлж хоёр үнэ байдаг: зарж болох үнэ ба авч болох үнэ. Тэр хоёрын зөрүү бол арилжаа нээх агшинд төлдөг зардал.',
+  learn:['<b>Bid</b> = яг одоо хэн нэгэн чамд төлөх хамгийн сайн үнэ. Чи SELL хийхэд Bid үнийг авна. <b>Ask</b> = хэн нэгэн чамд зарах хамгийн хямд үнэ. Чи BUY хийхэд Ask үнийг төлнө. Ask үргэлж арай өндөр байдаг.',
+   '<b>Спред</b> = Ask − Bid. Нисэх онгоцны буудлын валют солих цэгийг санаарай: еврог чамаас 1.05-аар авч, чамд 1.12-оор зардаг. Аваад шууд буцааж зарвал зөрүүг нь алдана.',
+   'Тиймээс шинэ арилжаа бүр бага зэрэг хасахаар эхэлдэг. Идэвхтэй зах (EUR/USD, BTC) жижиг спредтэй. Нимгэн зах (шинэ мемкойн) болон мэдээний мөчид спред өргөн байдаг.'],
+  quiz:[{q:'BTC Bid 67,000 · Ask 67,010. Чи аваад, нэг секундийн дараа ижил үнээр зарлаа. Үр дүн?',o:['Тэнцсэн: үнэ хөдлөөгүй','Зоос тутамд $10-ын спред алдана','$10 ашиглана: Ask илүү өндөр байсан'],w:'Чи Ask (67,010)-аар аваад Bid (67,000)-ээр зарсан. Авч зарах тойрог бүрт спред төлөгддөг.'}]},
+ c3:{t:'Market ба Limit захиалга',cap:'Цагийг гүйлгээрэй: market захиалга шууд биелнэ, limit 100-г хүлээнэ, stop 110-ыг цөмлөхийг хүлээнэ.',
+  e:'Market = яг одоо, ямар ч үнээр. Limit = зөвхөн чиний үнээр эсвэл түүнээс сайн, магадгүй хэзээ ч биелэхгүй. Stop = үнэ чиний түвшинг цөмөлсний дараа л.',
+  learn:['<b>Market захиалга</b> бол онлайн дэлгүүрийн "Яг одоо авах" товч шиг: шууд биелнэ, гэхдээ одоогийн Ask үнийг (нимгэн зах дээр бүр муу үнийг) хүлээн зөвшөөрнө.',
+   '<b>Limit захиалга</b>-ын үнийг чи өөрөө зааж өгнө: "100 хүртэл унавал л ав". Энэ нь график дээр тасархай шугамаар хүлээж байх ба хэзээ ч биелэхгүй байж болно. Limit захиалга ихэвчлэн бага шимтгэлтэй.',
+   '<b>Stop захиалга</b> үнэ тодорхой түвшинг ЦӨМЛӨХИЙГ хүлээгээд, дараа нь market захиалга болдог. Трейдерүүд үүгээр breakout (цөмлөлт) барьдаг. Stop-Loss бүр бол stop захиалга.'],
+  quiz:[{q:'Үнэ 105 байна. Зөвхөн 100-гийн дэмжлэг хүртэл унавал л орохыг хүсэж байна.',w:'Buy limit үнээс доор хүлээж, зөвхөн 100 буюу түүнээс сайн үнээр биелнэ.'},
+   {q:'Чи 100-аас long (авсан) байгаа. 95 хүрвэл автоматаар гармаар байна.',w:'Sell stop үнээс доор байрлаж, 95 хүрэхэд market захиалга илгээнэ. Энэ бол Stop-Loss.'},
+   {q:'Том мэдээ дөнгөж гарлаа. Яг одоо орох хэрэгтэй.',w:'Market захиалга биелэлтийг баталгаажуулдаг, харин үнийг биш.'}]},
+ c4:{t:'Stop-Loss ба Take-Profit',cap:'Stop болон target-ээ чирээд эрсдэл, ашиг, шаардлагатай ялалтын хувийг хараарай.',
+  e:'Хаана буруу болохоо, хаана ашгаа авахаа ДАРАХААСАА ӨМНӨ шийд.',
+  learn:['<b>Stop-Loss</b> (алдагдал зогсоох цэг) нь үнэ эсрэг явбал автоматаар гаргана. Хамгаалалтын бүс шиг: осол болж байхад биш, жолоо барихаасаа өмнө зүүдэг.',
+   '<b>Take-Profit</b> (ашиг авах цэг) нь зорилтот үнэд автоматаар хааж, дэлгэц ширтэлгүйгээр ашгийг чинь баталгаажуулна.',
+   'Трейдерүүд <b>R</b>-ээр хэмждэг: R = чиний эрсдэлд оруулж буй дүн. Stop $50 зайтай бол 1R = $50. $100 зайтай target бол <b>2R</b>. 2R-ийн target-тэй бол 10-аас 6 удаа буруу байсан ч ашигтай гарна.',
+   'Алтан дүрэм: stop-оо аюулгүй байдлын төлөө үнэд <b>ойртуул</b>, хэзээ ч <b>холдуулж</b> болохгүй. Stop холдуулах нь жижиг, төлөвлөсөн алдагдлыг том, төлөвлөөгүй алдагдал болгодог.'],
+  quiz:[{q:'Орох үнэ 100, stop 98, target 106. Ашиг/эрсдэлийн харьцаа хэд вэ?',o:['1 : 1','3R: 2-ыг эрсдэлд оруулж 6 олох','6 : 1'],w:'Эрсдэл = 100 − 98 = 2. Ашиг = 106 − 100 = 6. 6 ÷ 2 = 3R. 4 арилжааны ердөө 1-д нь ялахад л тэнцэнэ.'},
+   {q:'Үнэ чиний Stop-Loss руу ойртож байна. Юу хийх вэ?',o:['Stop-оо холдуулж "зай өгөх"','Хэвээр нь үлдээх: stop бол санаа чинь буруу болох газар','Stop-оо устгаад найдах'],w:'Stop-оо чи тайван байхдаа төлөвлөсөн. Тэр төлөвлөгөөндөө итгэ, жижиг алдагдлаа хүлээж аваад цааш яв.'}]},
+ c5:{t:'Позицийн хэмжээ ба 1%-ийн дүрэм',cap:'Эрсдэлийн % болон stop-ын зайг өөрчлөөд позицийн хэмжээ, 10 дараалсан алдагдлын нөлөөг хараарай.',
+  e:'Хэмжээ нь зөн совингоос биш, stop-оос гардаг. Буруу байх бүртээ ойролцоогоор 1% л алд.',
+  learn:['Эхлээд энэ санаан дээр дансныхаа хэдэн хувийг алдахыг зөвшөөрөхөө сонго: <b>1%</b>. $10,000 дээр энэ нь $100.',
+   'Дараа нь хэмжээг stop шийднэ: <b>хэмжээ = эрсдэлд оруулах мөнгө ÷ stop-ын зай</b>. Өргөн stop → жижиг позиц. Нарийн stop → том позиц. Аль ч тохиолдолд долларын эрсдэл $100 хэвээр.',
+   'Яагаад 1% гэж? Арван удаа дараалан алдах нь хүн бүрт тохиолддог. 1%-иар бол ойролцоогоор 10% л алдана. Арилжаа бүрт 10% бол арван алдагдал дансны 65%-ийг устгаж, буцаж гарахад +186% хэрэгтэй болно.'],
+  quiz:[{q:'$10,000 данс, 1%-ийн дүрэм. Stop чинь орох үнээс зоос тутамд $5 зайтай. Хэдэн зоос авах вэ?',o:['20 зоос','200 зоос','2,000 зоос'],w:'$10,000-ын 1% = $100 эрсдэл. $100 ÷ зоос тутамд $5 = 20 зоос. Stop цохигдвол яг $100 алдана.'}]},
+ c6:{t:'Хөшүүрэг (Leverage) ба Liquidation-ийн тооцоо',cap:'Хөшүүргээ тохируулаад, позиц liquidation болтол үнийг эсрэг тийш чир.',
+  e:'Хөшүүрэг нь жижиг барьцаагаар том позиц удирдах боломж өгдөг. Гэхдээ тэсрэх бөмбөгийн фитилийг богиносгодог.',
+  learn:['<b>10× хөшүүрэг</b> гэдэг нь чиний $1,000 (<b>маржин</b>, барьцаа) $10,000-ын позицийг удирдана гэсэн үг. Ашиг, алдагдал бүтэн $10,000 дээр тооцогдоно.',
+   'Тэгэхээр 1%-ийн хөдөлгөөн = $100 = маржины чинь 10%. Liquidation хүртэлх ойролцоо зай = <b>100% ÷ хөшүүрэг</b>: 10× ≈ 10%, 50× ≈ 2%, 100× ≈ 1% (шимтгэлийн дараа арай бага).',
+   '<b>Liquidation</b> ("stop out") гэдэг нь маржин чинь дууссан тул брокер позицийг чинь албадан хаахыг хэлнэ. Тэр барьцаа алга болно.',
+   'Мэргэжлийн нууц: хэмжээгээ stop-оос тооцдог бол (5-р хичээл) хөшүүрэг эрсдэлийг чинь өөрчлөхгүй. Зөвхөн хэр их мөнгө түгжигдэх, liquidation хэр ойр байхыг л өөрчилнө.'],
+  quiz:[{q:'25× long. Үнэ 4% унав. Ямар байдалтай байна?',o:['4% хасах, зүгээр','Margin call, гэхдээ нээлттэй','Liquidation болсон: зай ердөө ~3.5% байсан'],w:'1 ÷ 25 = 4%, хадгалах маржин 0.5%-ийг хасвал → −3.5% орчимд liquidation болно.'},
+   {q:'Чи 10× хөшүүрэг ашиглаж байгаа ч алдагдал дансны 1% байхаар хэмжээгээ stop-оос тооцсон. Эрсдэл чинь…',o:['10 дахин их: 10%','Дансны ойролцоогоор 1% хэвээр','Тэг: хөшүүрэг бол үнэгүй мөнгө'],w:'Эрсдэл = хэмжээ × stop-ын зай. Хөшүүрэг зөвхөн хэр их маржин түгжигдэхийг шийднэ.'}]},
+ c7:{t:'Spot ба Perps/Фьючерс',cap:'Үнэ ба хөшүүргээ хөдөлгөж, зоос эзэмших ба түүн дээр бооцоо тавихыг харьцуул.',
+  e:'Spot = чи зоосоо эзэмшинэ. Perps = үнэ дээр нь бооцоо тавьдаг гэрээ: хөшүүрэг, short хийх боломж, funding төлбөртэй.',
+  learn:['<b>Spot:</b> чи жинхэнэ зоосыг өөрийн мөнгөөр авна. 50% унасан ч зоос чинь чамд хэвээр, хэн ч liquidation хийж чадахгүй. Зөвхөн үнэ өсвөл ашиг олно.',
+   '<b>Мөнхийн фьючерс (perps):</b> үнийг дагадаг гэрээ. <b>Long</b> (өснө гэж бооцоо) эсвэл <b>short</b> (унана гэж бооцоо) хийж, хөшүүрэг ашиглаж болох ба liquidation болж болно.',
+   '<b>Funding:</b> 8 цаг тутамд олон хүнтэй тал нь нөгөө талдаа бага хэмжээний төлбөр төлдөг. Funding халуун байвал бүгд нэг тал руу хазайсан гэсэн үг: огцом squeeze-ийн түлш.',
+   'Энэ терминал дээр SOL/MEME зөвхөн spot (SELL-ээр short нээх боломжгүй), харин BTC/USDT бол perp.'],
+  quiz:[{q:'Чи хөшүүрэггүй spot BTC эзэмшиж байна. Үнэ 30% унав. Юу болох вэ?',o:['Liquidation болно','30% хасахад байгаа ч BTC чинь хэвээр','Бирж позицийг чинь хаана'],w:'Spot-ыг liquidation хийх боломжгүй. Өвдөлттэй ч хэзээ зарахаа чи өөрөө шийднэ.'},
+   {q:'Funding 8 цагт +0.05%, олон нийт хэт их long хийсэн. Хэн хэнд төлөх вэ?',o:['Long-ууд short-уудад төлнө','Short-ууд long-уудад төлнө','Хэн ч төлөхгүй'],w:'Эерэг funding = long-ууд short-уудад төлнө. Хэт халуун funding ихэвчлэн long squeeze-ээс өмнө гардаг.'}]},
+ c8:{t:'Мемкойн: Liquidity, Slippage ба Rug-Pull-ийн дохио',cap:'1-р таб: DEX pool-оор худалдан авалт түлх. 2-р таб: дөрвөн токеныг rug-pull-ийн дохиогоор шалга.',
+  e:'Мемкойн дээр график худлаа ярьдаг. Pool-ын хэмжээ, эзэмшигчид, гэрээ (contract) л үнэнийг хэлдэг.',
+  learn:['Мемкойнууд <b>DEX pool</b> дээр арилжаалагддаг: нэг саванд токен, нөгөөд мөнгө. Чиний худалдан авалт үнийг муруйгаар дээш түлхэнэ. Жижиг pool = том үсрэлт = <b>slippage</b>, харсан үнээсээ муу үнэ.',
+   '<b>Slippage tolerance</b> гэдэг нь чиний зөвшөөрөх хамгийн муу үнэ. Өндөр тавибал ботууд чамайг "sandwich" хийнэ: чамаас яг өмнө аваад, араас чинь зарж, зөрүүг халаасалдаг.',
+   '<b>Rug-pull-ийн улаан дохио:</b> liquidity түгжигдээгүй эсвэл шатаагаагүй (dev татаж авч чадна), mint эрх идэвхтэй (нэмж хэвлэж чадна), цөөн хэтэвч нийлүүлэлтийн ихэнхийг эзэмшдэг, нээлтэд бөөнөөр sniper орсон, зарах татвартай, дөнгөж нээсэн сошиал хаягууд.',
+   'Rug болоход үнэ нэг блокт 70–99% унаж болно. Stop-Loss тус болохгүй: чамаас авах хүн үлдээгүй байдаг.'],
+  quiz:[{q:'Шинэ токен: liquidity түгжээгүй, mint эрх идэвхтэй, топ 10 хэтэвч 60%-ийг эзэмшинэ. Хамгийн зөв алхам?',o:['Том дүнгээр ор: эрт байх нь бүх зүйл','Алгас: энэ бол гурван rug-pull дохио','Нарийн Stop-Loss-тойгоор ав'],w:'Rug үед stop чамайг аврахгүй: биелүүлэх liquidity байхгүй. Гэрээг уншиж чаддаг нь л жинхэнэ давуу тал.'},
+   {q:'Нимгэн мемкойн авахдаа 25% slippage tolerance тавьжээ. Чи юу хийв?',o:['Шударга үнээр хурдан биелэлтийг баталгаажуулсан','Ботуудад чамаас 25% хүртэл авч болно гэж хэлсэн','Rug-аас өөрийгөө хамгаалсан'],w:'Tolerance-ийг хүлээгдэж буй үнийн нөлөөллөөс арай дээгүүр л тавь, нимгэн pool дээр бага дүнгээр арилжаал.'}]},
+ c9:{t:'Скальпинг: хурдан хөдөлгөөн',cap:'Target, stop, ялалтын хувь, шимтгэлээ тохируулаад скальп үнэхээр ашигтай эсэхийг хараарай.',
+  e:'Олон жижиг, хурдан арилжаа. Жинхэнэ дайснууд чинь спред, шимтгэл, хэт их арилжаа.',
+  learn:['Скальперууд жижиг хөдөлгөөнийг онилж, M1 эсвэл M5 график дээр арилжааг хэдхэн минут барьдаг.',
+   'Target жижиг тул зардал маш чухал. Спред + шимтгэл нэг тойрогт 0.10% байхад target чинь 0.10% бол "ялсан" арилжаа юу ч олохгүй.',
+   'Скальпинг тайван хүрээ (range) дотор хамгийн сайн ажилладаг: хүрээний доод хэсэгт ав, дээд хэсэгт зар, stop-оо яг хүрээний гадна тавь. Хүрээ цөмлөгдвөл, эсвэл "буцааж нөхөх" гэж арилжаалж буйгаа анзаармагцаа зогс.'],
+  quiz:[{q:'Скальпын target +0.10%. Шимтгэл тал бүрт 0.05%. Ялсан арилжааны цэвэр ашиг?',o:['+0.10%','+0.05%','Тэг: шимтгэл бүх давуу талыг идсэн'],w:'Хоёр тал × 0.05% = 0.10% шимтгэл. Скальперын амжилт зардлаас шалтгаална: limit захиалга, нарийн спред, цөөн муу арилжаа.'}]},
+ c10:{t:'Свинг арилжаа: трендийг дагах',cap:'Цагийн хүрээ бүрийг өсөх, хүрээ эсвэл унах гэж унш: хамгийн сайн арилжаа гурвуулаа нэг чиглэлд байхад гардаг.',
+  e:'Хэдэн цагаас хэдэн өдөр барь, том трендийг дагаж арилжаал, бага эрсдэлтэй, 2R ба түүнээс дээш онил.',
+  learn:['Свинг трейдерүүд H1, H4, D1 график ашиглаж, арилжааг хэдэн өдөр барьдаг. Цөөн арилжаа, илүү тэвчээр, дэлгэцийн өмнө бага цаг.',
+   'Эхлээд трендээ ол: <b>оргилууд нь өндөрсөж, ёроолууд нь өндөрсөж байвал = өсөх тренд</b>. Хөдөлгөөнт дундаж тусална: хурдан EMA 20 удаан EMA 50-аас дээр бол тренд өсөх чиглэлтэй.',
+   'Дараа нь буцалтыг (pullback) хүлээ. Өсөх трендэд дэмжлэг эсвэл EMA руу унахад ав, stop-оо сүүлийн swing low-оос доор тавь, 2R ба түүнээс дээш онил. Унах трендэд яг эсрэгээр нь.'],
+  quiz:[{q:'Өдрийн график өсөж байна, 4H буцалт хийж байна, 15m дөнгөж өндөрсөн ёроол үүсгээд дээш цөмөллөө. Хамгийн сайн арилжаа?',o:['4H-ийн буцалтыг short хийх','15m-ийн цөмлөлтөд авах, stop-оо буцалтын ёроолоос доор','Өдрийн график унахыг хүлээх'],w:'Том тренд + буцалт + жижиг цагийн хүрээний ижил чиглэлийн дохио = нарийн, логиктой stop-той өндөр чанартай боломж.'},
+   {q:'H4 дээр EMA 20 нь EMA 50-аас доор, үнэ EMA руу өсөж ирлээ. Свинг санаа?',o:['Өсөлтийг ав: дээшээ явж байна','Өсөлтийг зарах боломж хай, stop-оо сүүлийн swing high-аас дээр','100× хөшүүрэг ашигла'],w:'Унах трендэд эсэргүүцэл рүү хийсэн өсөлт бол свинг трейдерүүдийн зарах цэг.'}]}};
+MN.ST=[{n:'Тэгээс эхлэх',d:'Үнэ хэрхэн хөдөлдөг, зах бүрийн хоёр үнэ, захиалга хэрхэн биелдэг.'},{n:'Хэзээ ч дампуурахгүй',d:'Stop-Loss, Take-Profit, хэмжээ ба хөшүүрэг: амьд үлдэх иж бүрдэл.'},{n:'Крипто ба мемкойн',d:'Spot ба perps, DEX pool, slippage болон rug-pull-ийн дохио.'},{n:'Стратеги',d:'Хурдан хөдөлгөөнд скальпинг, том трендэд свинг арилжаа.'}];
+MN.LVL=['Бусдын гарц','Цаасан гартан','Графикийн жуулчин','Эрсдэлийн шавь','Дүрэмтэй трейдер','Давуу талтай трейдер','Ахмад трейдер'];
+MN.TFH={M1:'1 минут',M5:'5 минут',M15:'15 минут',H1:'1 цаг',H4:'4 цаг',D1:'1 өдөр'};
+MN.FL={nosl:'Stop-Loss байхгүй',size:'Хэт том >5%',fomo:'FOMO: хөөцөлдсөн',revenge:'Өшөө авах арилжаа',liq:'Stop нь stop-out-ын цаана',widen:'Stop-оо холдуулсан',stack:'Нийт эрсдэл >6%'};
+MN.G={
+ bid:{t:'Bid',d:'Яг одоо хэн нэгэн чамд төлөх хамгийн сайн үнэ. Чи SELL хийхэд Bid үнийг авна.',ex:'Дэлгүүр хуучин утсыг $200-оор худалдаж авдаг. Энэ бол түүний bid.'},
+ ask:{t:'Ask',d:'Яг одоо хэн нэгэн чамд зарах хамгийн хямд үнэ. Чи BUY хийхэд Ask үнийг төлнө.',ex:'Тэр дэлгүүр яг тэр утсыг $220-оор зардаг. Энэ бол ask.'},
+ spread:{t:'Спред (Spread)',d:'Ask хасах Bid: авах ба зарах үнийн зөрүү. Арилжаа нээх агшинд л төлдөг зардал.',ex:'BTC: Bid $67,000, Ask $67,010 → спред $10. Аваад шууд зарвал зоос тутамд $10 алдана. EUR/USD: 1.08492 / 1.08500 → 8 пункт.'},
+ balance:{t:'Үлдэгдэл (Balance)',d:'Зөвхөн хаагдсан арилжаануудаас бүрдсэн дансны мөнгө. Нээлттэй арилжаа хаагдах хүртэл үүнийг өөрчлөхгүй.',ex:'$10,000-аас эхлээд +$50-тай арилжаа хаавал → үлдэгдэл $10,050.'},
+ equity:{t:'Эквити (Equity)',d:'Үлдэгдэл дээр нээлттэй арилжаануудын ашиг/алдагдлыг нэмсэн дүн. Дансны чинь яг энэ секундийн үнэ цэнэ.',ex:'Үлдэгдэл $10,000, нээлттэй арилжаа −$30 → эквити $9,970.'},
+ pl:{t:'Хөвөгч P/L',d:'Нээлттэй арилжаануудыг яг одоо хаавал гарах ашиг эсвэл алдагдал. Үнийг дагаж дээш доош "хөвдөг".',ex:'100-аар 1 ширхэг авсан, үнэ одоо 103 → хөвөгч +$3.'},
+ margin:{t:'Маржин (Margin)',d:'Арилжаа нээлттэй байх хугацаанд брокерын түгжиж барьдаг барьцаа мөнгө. Шимтгэл биш: хаахад буцааж авна.',ex:'1:10 хөшүүрэгтэй $10,000-ын позиц $1,000 маржин түгжинэ.'},
+ freemargin:{t:'Чөлөөт маржин',d:'Эквити хасах түгжигдсэн маржин: шинэ арилжаа нээх эсвэл алдагдал даах чөлөөтэй мөнгө.',ex:'Эквити $9,970, маржин $1,000 → чөлөөт маржин $8,970.'},
+ marginlevel:{t:'Маржины түвшин',d:'Эквити ÷ маржин × 100. 100%-иас доош бол margin call, 50%-д брокер бүгдийг хаана (stop out).',ex:'Эквити $2,000, маржин $1,000 → 200%. Үүнийг мянгат хувьд байлга.'},
+ leverage:{t:'Хөшүүрэг (Leverage)',d:'Зээлсэн худалдан авах чадвар. 10× гэдэг нь чиний $1 зах зээлийн $10-ыг удирдана, тиймээс ашиг БОЛОН алдагдал барьцаанаас чинь 10 дахин том.',ex:'10× дээр $100 = $1,000-ын позиц. 10% уналт тэр $100-ыг бүхэлд нь устгана.'},
+ sl:{t:'Stop-Loss (S/L)',d:'Үнэ эсрэг явбал автоматаар гаргах цэг. Хаана буруу болохоо орохоосоо ӨМНӨ шийднэ.',ex:'100-аар аваад stop 98. Үнэ 98-д хүрвэл чи гарна, ширхэг тутамд ердөө 2 алдана.'},
+ tp:{t:'Take-Profit (T/P)',d:'Зорилтот үнэд автоматаар хааж, дэлгэц ширтэлгүйгээр ашгаа баталгаажуулах цэг.',ex:'100-аар аваад target 106. 106-д арилжаа ширхэг тутамд +6-аар хаагдана.'},
+ lots:{t:'Хэмжээ (лот)',d:'Арилжааны чинь хэмжээ. Нэг лот бол зах тус бүрт өөр стандарт хэмжээ (захиалгын цонхонд харагдана).',ex:'BTC: 0.01 лот = 0.01 BTC ≈ $670. EUR/USD: 0.01 лот = 1,000 евро.'},
+ rr:{t:'R ба Ашиг : Эрсдэл',d:'R = нэг арилжаанд эрсдэлд оруулж буй дүн. Ашиг : эрсдэл нь боломжит ашгийг тэр эрсдэлтэй харьцуулна.',ex:'$100 олохын тулд $50 эрсдэлд оруулах → 2R арилжаа. 10-аас 4-т нь ялсан ч мөнгө олно.'},
+ risk:{t:'Эрсдэл',d:'Stop-Loss цохигдвол алдах дүн, доллараар болон дансны %-иар. Мэргэжлийнхэн 1% орчимд барьдаг.',ex:'$10,000 данс, 1% эрсдэл → алдсан арилжаа $100 л үнэтэй.'},
+ market:{t:'Market захиалга',d:'Яг одоо, одоогийн үнээр авах эсвэл зарах. Биелэлт баталгаатай, яг үнэ нь биш.',ex:'Онлайн дэлгүүрийн "Яг одоо авах" товч.'},
+ limit:{t:'Limit захиалга',d:'Зөвхөн чиний үнээр эсвэл түүнээс бага үнээр авах (зарахад: чиний үнээр эсвэл түүнээс өндөр). График дээр хүлээж, хэзээ ч биелэхгүй байж болно.',ex:'BTC 67,000. 66,500-ийн buy limit зөвхөн үнэ тэнд унавал биелнэ.'},
+ stoporder:{t:'Stop захиалга',d:'Үнэ чиний түвшинг ЦӨМЛӨХӨД market захиалга болдог. Breakout барих, алдаж буй арилжаанаас гарахад хэрэглэдэг.',ex:'Үнэ 105, buy stop 110: 110-аас дээш цөмлөхөд л орно.'},
+ pending:{t:'Хүлээгдэж буй захиалга',d:'Үнэ хүрэхийг график дээр (тасархай шугамаар) хүлээж буй limit эсвэл stop захиалга.',ex:'99-ийн buy limit чинь үнэ 99-д хүртэл тасархай шугам хэвээр байна.'},
+ entry:{t:'Орох үнийн шугам',d:'Арилжаа чинь нээгдсэн үнэ. Дээш доош чирээд Take-Profit эсвэл Stop-Loss хурдан үүсгэж болно.',ex:'BUY-ийн орох шугамыг доош чирвэл → Stop-Loss болно.'},
+ sr:{t:'Дэмжлэг / Эсэргүүцэл',d:'Өмнө нь зах эргэж байсан үнийн түвшнүүд. Худалдан авагчид ихэвчлэн дэмжлэгийг, худалдагчид эсэргүүцлийг хамгаалдаг.',ex:'Үнэ 66,000-аас гурван удаа ойсон → энэ бол дэмжлэг.'},
+ candle:{t:'Лаа (Candlestick)',d:'Нэг лаа = нэг хугацааны хэсэг. Бие нь нээлтээс хаалт хүртэл; сүүлнүүд хүрсэн хамгийн өндөр, нам үнийг харуулна.',ex:'Ногоон лаа: нээснээсээ өндөр хаагдсан. Улаан: доогуур хаагдсан.'},
+ timeframe:{t:'Цагийн хүрээ',d:'Лаа бүр хэр хугацааг хамардаг вэ. M1 = 1 минут, H1 = 1 цаг, D1 = 1 өдөр.',ex:'Нэг H1 лаа 60 ширхэг M1 лааны хөдөлгөөнийг агуулна.'},
+ ema:{t:'EMA 20 / 50',d:'Сүүлийн 20 ба 50 лааны дундаж үнэ, сүүлийнхэд нь илүү жин өгсөн. Шуугианыг зөөлрүүлж трендийг харуулна.',ex:'EMA 20 нь EMA 50-аас дээр → богино хугацааны тренд өсөх.'},
+ sar:{t:'Parabolic SAR',d:'Үнийг дагадаг цэгүүд. Доор цэг = өсөх тренд, дээр цэг = унах тренд. Сольж эхэлбэл тренд эргэж магадгүй.',ex:'Зарим трейдер эдгээр цэгийг дагадаг Stop-Loss болгон ашигладаг.'},
+ bb:{t:'Bollinger Bands',d:'20 лааны дунджийг тойрсон зурвас: үнэ хэлбэлзэлтэй үед өргөсөж, тайван үед нарийсдаг.',ex:'Маш нарийн зурвас ихэвчлэн том хөдөлгөөний өмнө гардаг.'},
+ rsi:{t:'RSI (14)',d:'0-ээс 100 хүртэлх эрч хүчний хэмжүүр. 70-аас дээш = хүчтэй түлхэгдсэн (overbought). 30-аас доош = хүчтэй унасан (oversold).',ex:'RSI 80 гэдэг нь "зар" гэсэн үг биш. Хөдөлгөөн хэт сунасан гэсэн үг.'},
+ ac:{t:'Accelerator Oscillator',d:'Эрч хүч хурдсаж (цагаан баганууд) эсвэл удааширч (саарал баганууд) байгааг харуулна.',ex:'Үнэ өсөж байхад баганууд саарал болбол → түлхэлт сулрч байна.'},
+ ticket:{t:'Тасалбар (Ticket)',d:'Арилжааны дугаар: тэмдэглэл, түүхээс хайж олоход хэрэгтэй.',ex:'#100401'},
+ profit:{t:'Ашиг (Profit)',d:'Энэ нээлттэй арилжааны спредийн дараах бодит цагийн үр дүн доллараар. Тик бүрт шинэчлэгдэнэ.',ex:'+$12.40 гэдэг нь одоо хаавал үлдэгдэлд $12.40 нэмэгдэнэ.'},
+ notional:{t:'Нэрлэсэн дүн (Notional)',d:'Позицийн чинь бүтэн зах зээлийн үнэ цэнэ, зөвхөн тавьсан барьцаа биш.',ex:'67,000-аар 0.1 BTC = $6,700 notional.'},
+ stopout:{t:'Stop-out үнэ',d:'Маржин чинь дуусч брокер албадан хаах ойролцоо үнэ.',ex:'1:50 хөшүүрэг дээр stop-out ердөө ~2%-ийн зайтай байж болно.'},
+ slippage:{t:'Slippage (гулсалт)',d:'Харсан үнээсээ муу үнээр биелэх: үнэ хөдөлсөн эсвэл зах хэт нимгэн байсан.',ex:'1.00-аар авах товч дараад 1.03-аар биелэв → 3% slippage.'},
+ liquidity:{t:'Liquidity (хөрвөх чадвар)',d:'Үнэ бүр дээр хэр их авах, зарах захиалга хүлээж байгаа вэ. Их liquidity = бага спред, бага slippage.',ex:'EUR/USD өдөрт триллион доллараар арилжаалагддаг. Шинэ мемкойны pool ердөө $8,000 байж болно.'},
+ perps:{t:'Мөнхийн фьючерс (Perps)',d:'Зоосны үнийг хөшүүрэгтэйгээр дагадаг, хугацаагүй гэрээ: long ч, short ч болно. Зоосыг өөрөө хэзээ ч эзэмшихгүй.',ex:'BTC-PERP 10× long: $500-аар $5,000-ын BTC эрсдэлийг удирдана.'},
+ spot:{t:'Spot',d:'Жинхэнэ хөрөнгийг өөрийн мөнгөөр авах. Хөшүүрэггүй, liquidation-гүй, short-гүй.',ex:'Spot дээр 1 SOL авбал = чи 1 SOL эзэмшинэ.'},
+ funding:{t:'Funding төлбөр',d:'Perps дээр 8 цаг тутамд long ба short-ын хооронд төлдөг бага төлбөр: perp-ийн үнийг жинхэнэ үнэд ойр байлгадаг.',ex:'8 цагт +0.01%: long-ууд $10,000 тутамд short-уудад $1 төлнө, өдөрт гурван удаа.'},
+ liquidation:{t:'Liquidation',d:'Алдагдал маржиныг идэхэд хөшүүрэгтэй позицийг албадан хаах. Барьцаа алга болно.',ex:'20× long ~4.5%-ийн уналтаар liquidation болно.'},
+ rug:{t:'Rug pull',d:'Хөгжүүлэгчид токены pool-оос мөнгийг татаж (эсвэл асар их токеноо хаяж) үнэ агшин зуур нурдаг.',ex:'Нэг блокт −98%. Stop-Loss биелэхгүй: авах хүн байхгүй.'},
+ scalp:{t:'Скальпинг',d:'M1–M5 график дээр жижиг хөдөлгөөнд зориулсан маш богино олон арилжаа. Зардал (спред, шимтгэл) амжилтыг шийднэ.',ex:'+0.15% онил, 0.10% эрсдэл, 2–10 минут барь.'},
+ swing:{t:'Свинг арилжаа',d:'Том хөдөлгөөн барихын тулд арилжааг хэдэн өдөр барих, H4/D1 график болон үндсэн трендийг ашиглана.',ex:'D1 өсөх трендэд буцалтыг ав, stop-оо сүүлийн ёроолоос доор, target 3R.'},
+ tilt:{t:'Тилт (Tilt)',d:'Алдагдлын дараах сэтгэл хөдлөлөөр арилжаалах: илүү том хэмжээ, stop-гүй, өшөө авах. Энэ хэмжүүр алдагдал, дүрэм зөрчлөөр өсдөг.',ex:'85-д хүрэхэд терминал 45 секундээр захиалга хүлээн авахаа зогсооно.'},
+ exposure:{t:'Нийт эрсдэл (Exposure)',d:'БҮХ нээлттэй арилжаагаар дансны хэр их хэсэг эрсдэлд байгаа, бодитоор хэр хөшүүрэг ашиглаж байгаа вэ.',ex:'Тус бүр 2% эрсдэлтэй гурван арилжаа = 6%. Нэг мэдээний лаа гурвууланг нь цохиж болно.'},
+ atr:{t:'ATR (Дундаж бодит хэлбэлзэл)',d:'Нэг лаанд үнэ ихэвчлэн хэр хол хөдөлдөг вэ. Stop-оо энгийн шуугианаас гадна тавихад хэрэгтэй.',ex:'BTC нэг M1 лаанд $80 хөдөлдөг бол $20-ын stop шуугианд цохигдоно.'},
+ news:{t:'Эдийн засгийн календарь',d:'Үнийг хэдхэн секундэд үсрүүлж чадах товлосон мэдээ (инфляц, хүү, ашгийн тайлан, токены түгжээ тайлалт).',ex:'АНУ-ын инфляц таамгаас өндөр → доллар өснө, алт ба BTC унана.'},
+ history:{t:'Түүх',d:'Хаагдсан арилжаанууд: ялалтын хувь, R-ээрх дундаж үр дүн, процессын үнэлгээтэй.',ex:'A үнэлгээ = stop тавьсан, бага эрсдэл, төлөвлөгөөгөө дагасан, арилжаа алдсан ч гэсэн.'},
+ journal:{t:'Тэмдэглэл',d:'Болсон бүх зүйлийн цагтай бүртгэл: захиалга, биелэлт, stop-ын өөрчлөлт, анхааруулга.',ex:'"#100402 S/L → 66,850" нь чи stop-оо зөөснийг харуулна.'},
+ tradetab:{t:'Арилжаа таб',d:'Дансны үзүүлэлтүүд, нээлттэй бүх арилжаа ба хүлээгдэж буй захиалга, бодит цагийн ашигтай.',ex:'✎ S/L ба T/P засна, ½ хагасыг хаана, ✕ арилжааг хаана.'},
+ autobracket:{t:'SL/TP auto',d:'One-click арилжаа бүрт Stop-Loss (ердийн лааны хэмжээний 1.5 дахин зайд) ба түүнээс хоёр дахин зайд Take-Profit нэмнэ.',ex:'ATR 2 үед 100-аар авбал → stop 97, target 106.'},
+ ticks:{t:'Тикүүд',d:'Үнийн шинэчлэл бүр. Тик график нь Bid ба Ask шугам, тэдгээрийн хоорондох зайг (спред) зурдаг.',ex:'Тик хурдсаж, зай өргөсвөл = ямар нэг юм болж байна.'},
+ source:{t:'Үнийн эх сурвалж',d:'LIVE BINANCE: BTC, ETH, SOL, DOGE-ийн бодит үнэ. SIMULATOR: дадлагын загварчилсан зах. Захиалга үргэлж симуляц: бодит мөнгө биш.',ex:'Binance холбогдохгүй бол OFFLINE SIM руу автоматаар шилжинэ.'}};
+MN.TOUR=[
+ ['Зах зээлийн жагсаалт','Зах бүрийн үнэ. Бодит крипто үнэ авахын тулд <b>SOURCE</b>-ийг LIVE BINANCE болго, дадлага хийх бол SIMULATOR. <b>Bid</b> бол чиний зарж болох үнэ, <b>Ask</b> бол авч болох үнэ. Мөр дээр дарж тэр зах зээлийн графикийг нээ.'],
+ ['График','Лаа бүр нэг хугацааны хэсэг. <b>Ногоон</b> = үнэ дээгүүр хаагдсан, <b>улаан</b> = доогуур хаагдсан. Хулганы дугуйгаар томруулж, хажуу тийш чирж өмнөх үеийг хар.'],
+ ['Цагийн хүрээ','Нэг лаа хэр хугацааг хамрах вэ: M1 = 1 минут … D1 = 1 өдөр. Том цагийн хүрээ том зургийг харуулна.'],
+ ['Симуляцийн удирдлага','Симулятор дээр бүх зүйл загварчилсан, бодит мөнгө биш. Тоглуулах/зогсоох (Space), нэг лаа алхах (N), хажууд нь 1×, 5×, 20× хурд сонго.'],
+ ['One-Click арилжаа','Үнэ өснө гэж бодвол <b>BUY</b> (ногоон), унана гэж бодвол <b>SELL</b> (улаан) дар. "SL/TP auto" нь товшилт бүрт хамгаалалтын stop ба target нэмнэ.'],
+ ['Одоо юу хийх вэ?','Энэ мөр дараагийн зөв алхмыг үргэлж хэлнэ: арилжаа нээх, Stop-Loss тавих, эрсдэлээ хянах. Хичээлийн дасгалын үед даалгавруудыг чинь жагсаана.'],
+ ['Хэрэгслийн самбар','Чиний <b>Үлдэгдэл</b> ба <b>Эквити</b>, бодит цагийн ашигтай нээлттэй арилжаа, хаагдсан арилжааны Түүх, мэдээний Календарь, болсон бүхний Тэмдэглэл.'],
+ ['Навигатор','Академийн 10 дасгалыг эхлүүл, графикийн индикаторыг асаа/унтраа, алдартай зах зээлийн нөхцөл байдлыг дахин тогло.'],
+ ['Заавар горим','ЗААВАР асаалттай үед цэгэн доогуур зураастай үг дээр хулганаа аваачиж жишээтэй, энгийн тайлбар унш. Итгэлтэй болсон үедээ унтраа. Ярианы бөмбөлөг товч Дасгалжуулагчийг асааж/унтраана. EN | MN товч хэлийг солино.'],
+ ['Сурч эхлэх','Академид 4 үе шатанд 10 богино хичээл бий. 1-р хичээлээс эхэл: Үнэ хэрхэн хөдөлдөг ба лаан график.']];
+MN.DRL={
+ c1:['Нэг M1 лаа бүрэн үүсэхийг хар (зах зогссон бол ▶ дар)','Цагийн хүрээг H1 болго: жаран 1 минутын лаа нэг болж нийлнэ','Хулганы дугуйгаар томруул, эсвэл графикийг хажуу тийш чирж өмнөхийг хар'],
+ c2:['Market Watch дээр EUR/USD дарж жижигхэн спредийг нь BTC/USDT-тэй харьцуул','One-Click самбар дээр BUY дар: Profit хасахаар эхэлж буйг анзаар (спред)','Тэр арилжааг Trade таб дахь ✕-ээр (эсвэл графикийн шугам дээр) хаа'],
+ c3:['New Order (F9) нээж Limit + Buy сонгоод Ask-аас доош үнэ бичээд байршуул','Тасархай хүлээгдэж буй шугамыг үнэд ойртуулж чир, эсвэл биелэхийг хүлээ','Одоо Market захиалга илгээ (One-Click BUY эсвэл SELL): шууд биелнэ'],
+ c4:['Stop-Loss БА Take-Profit хоёулаа бүхий арилжаа нээ ("SL/TP auto"-г чагттай байлга)','S/L шугамыг үнэд ойртуулж чир (хэзээ ч холдуулж болохгүй)','Арилжааг stop эсвэл target дээрээ дуусгавар болго (⏭ эсвэл 20× хурдасгана)'],
+ c5:['New Order (F9) нээж Stop-Loss тавь ("SL 1.5× ATR" товч тусална)','"Size to 1%" дар: хэмжээг stop-оос чинь тооцоолно','Арилжаагаа байршуул: дансны 0.5%-1.1%-ийн эрсдэлтэй байх ёстой'],
+ c6:['New Order (F9) дээр Leverage гулсуурыг 1:1-ээс дээш болгож маржин багасахыг хар','Stop-Loss-той арилжаа нээгээд Exposure таб дээр "Effective leverage"-ийг унш','Trade таб руу буцаж Margin Level-ийг ол: 50%-ийн stop-out-аас хол байлга'],
+ c7:['"Perps Leverage Squeeze" сценарийг ачаал (дасгал өөрөө хийнэ)','Stop-Loss-той дор хаяж нэг позиц нээ: perps дээр long ч, short ч болно','Сценарийг stop out-гүйгээр төгсгө (⏭ нэг лаа алхана)'],
+ c8:['"Memecoin Launch & Rug" сценарийг ачаал (дасгал өөрөө хийнэ)','Бага дүнгээр, 0.05 лот буюу түүнээс бага ав, Market Watch дахь өргөн % спредийг анзаар','Rug-аас амьд гар: аль ч арилжаа 1.5R-аас илүү алдалгүйгээр сценарийг дуусга'],
+ c9:['Хүрээг тэмдэглэ: дээд, доод талд нь 2 S/R шугам зур (хэрэгслийн шугам)','Хүрээний ирмэгийн ойролцоо, тус бүр Stop-Loss-той 2 арилжаа хий','2 арилжааг тус бүр 10 лааны дотор хаа: скальп богино байдаг'],
+ c10:['H4 эсвэл D1 руу шилжээд Навигатор дээр EMA 20 / 50 чагттай эсэхийг шалга','Трендийг ДАГАЖ арилжаал: EMA 20 нь EMA 50-аас дээр бол ав, доор бол зар','Тэр арилжаанд Stop-Loss ба дор хаяж 2R-ийн target өг']};
+MN.SCN={
+ meme:{name:'Мемкойн нээлт ба Rug',brief:'Шинэ нээлт, LP түгжээгүй, dev 18%-ийг эзэмшдэг. График босоо. DEX swap тал бүрт ~1%.',debrief:'Liquidity нэг блокт татагдав: −70% үсрэлт, дараа нь цус алдалт. Авах liquidity байхгүй үед stop-ууд үнэ цэнэгүй. Цорын ганц давуу тал нь бага хэмжээ, өсөлтөд ашгаа авах, хэзээ ч барьж суухгүй байх байсан.'},
+ squeeze:{name:'Perps хөшүүргийн squeeze',brief:'Чимээгүй өсөж байна. Open interest хоцорч орсон хөшүүрэгтэй long-уудаар дүүрсэн.',debrief:'Long liquidation-ий гинжин урвал: гурван лаанд −8%, дараа нь огцом сэргэлт. Бага хэмжээтэй, шуугианаас гадна stop-той байсан, эсвэл уналтыг хүлээгээд сэргэлтэд авсан хүмүүс амьд үлдэв.'},
+ london:{name:'Лондонгийн liquidity шүүрдэлт',brief:'Азийн хүрээ. Лондон удахгүй нээгдэнэ. Хүрээний дээр тэнцүү оргилууд.',debrief:'Азийн оргилоос дээрх stop-ууд шүүрдэгдээд үнэ огцом эргэв. Breakout худалдан авагчид бусдын гарц болсон; зөв арилжаа нь бүтэлгүйтсэн сэргэлтийг short хийх байлаа.'},
+ range:{name:'Скальпингийн хүрээ',brief:'Алт өдрийн нарийн хүрээнд хэлбэлзэж байна. Ийм хэмжээний хөдөлгөөнд спред бодит зардал.',debrief:'Хүрээний хоёр цөмлөлт хоёулаа бүтэлгүйтэж дотогш буцав. Ирмэгүүдийг нарийн stop, жижиг target-аар эсрэгээр арилжаалсан скальперууд ашиг олов; breakout хөөгчид болон хэт арилжаалагчид спредийг дахин дахин төлөв.'},
+ lowcap:{name:'Жижиг үнэлгээтэй токены цөмлөлт',brief:'Жижиг токен хэдэн өдөр нарийн хүрээнд. Арилжааны хэмжээ нэмэгдэж байна.',debrief:'Хүрээ цөмлөгдөж, дахин шалгагдаад, тэлэв. Цэвэр орох цэг нь хүрээний оргилын дахин шалгалт, stop-оо хүрээний дотор тавих байлаа.'},
+ blowoff:{name:'Blow-off оргил',brief:'SOL галзуу өсөж байна. Сошиал хэт баяр хөөртэй. Funding халуун.',debrief:'Босоо хөдөлгөөн босоогоор дуусдаг. Хоцорсон long-ууд 3+ ATR-ийн сунасан хөдөлгөөнийг хөөж урхинд орсон. Энд сахилга бат гэдэг нь юу ч хийхгүй байх байлаа.'},
+ capit:{name:'Бууж өгөлт ба сэргэлт',brief:'ETH хэдэн долоо хоног цус алдсан. Бүгд уналтыг хүлээж байна.',debrief:'Бууж өгөлт албадан зарагчдыг цэвэрлэв. Тэвчээртэй арилжаа нь суурь сэргэх үед бага хэмжээгээр long хийж, stop-оо сүүлний доор тавих байлаа.'}};
+MN.EVT={cpi:'АНУ-ын CPI (инфляц) ж/ж',unlock:'MEME токены түгжээ тайлалт',etf:'BTC ETF-ийн цэвэр урсгал',nfp:'АНУ-ын ажлын байр (NFP)',earn:'NVDA ашгийн тайлан (EPS)',fomc:'FOMC хүүгийн шийдвэр',ecb:'ECB хүүгийн шийдвэр'};
+MN.DESC={BTCUSDT:'Биткойн · 1 лот = 1 BTC',ETHUSDT:'Этериум · 1 лот = 1 ETH',SOLUSDT:'Солана · 1 лот = 10 SOL',DOGEUSDT:'Догекойн · 1 лот = 10,000 DOGE',SOLMEME:'Нимгэн pool-той мемкойн, зөвхөн spot · 1 лот = 10 сая токен',EURUSD:'Евро ба АНУ доллар · 1 лот = 100,000 EUR',XAUUSD:'Алт · 1 лот = 100 унц',NVDA:'NVIDIA хувьцааны CFD · 1 лот = 100 хувьцаа'};
+
+/* EN snapshot, then swap content in place when the language changes */
+const EN0={L:L.map(l=>({t:l.t,cap:l.cap,e:l.e,learn:l.learn.slice(),quiz:l.quiz.map(q=>({q:q.q,o:q.o,w:q.w}))})),ST:STAGES.map(s=>({n:s.n,d:s.d})),LVL:LVL.slice(),TFH:Object.assign({},TFH),FL:Object.assign({},FL),
+ G:Object.fromEntries(Object.entries(G).map(([k,v])=>[k,Object.assign({},v)])),TOUR:TOUR.map(t=>t.slice()),DRL:Object.fromEntries(Object.entries(DRL).map(([k,v])=>[k,v.tasks.map(t=>t[0])])),
+ SCN:Object.fromEntries(SCN.map(s=>[s.id,{name:s.name,brief:s.brief,debrief:s.debrief}])),EVT:Object.fromEntries(Object.entries(EVT).map(([k,v])=>[k,v.n])),DESC:Object.fromEntries(SYMS.map(s=>[s.id,s.desc]))};
+G.source=G.source||{t:'Price source',d:'LIVE BINANCE: real prices for BTC, ETH, SOL and DOGE. SIMULATOR: synthetic practice markets. Orders are always simulated: never real money.',ex:'If Binance cannot be reached, it switches to OFFLINE SIM automatically.'};EN0.G.source=Object.assign({},G.source);
+EN0.G.candle.ex='Green candle: closed higher than it opened. Red: closed lower.';
+function applyLangData(){const m=LANG==='mn',src=m?MN:EN0;
+ L.forEach((l,i)=>{const e=EN0.L[i],x=m?MN.L[l.id]:e;l.t=x.t;l.cap=x.cap;l.e=x.e;l.learn=x.learn.slice();l.quiz.forEach((q,j)=>{const y=x.quiz[j]||{};q.q=y.q||e.quiz[j].q;q.w=y.w||e.quiz[j].w;q.o=(y.o||e.quiz[j].o).slice()})});
+ STAGES.forEach((s,i)=>{s.n=src.ST[i].n;s.d=src.ST[i].d});LVL.splice(0,LVL.length,...src.LVL);Object.assign(TFH,src.TFH);Object.assign(FL,src.FL);
+ for(const k in G)Object.assign(G[k],(m?MN.G[k]:EN0.G[k])||EN0.G[k]);
+ TOUR.forEach((t,i)=>{if(m){t[1]=MN.TOUR[i][0];t[2]=MN.TOUR[i][1]}else{t[1]=EN0.TOUR[i][1];t[2]=EN0.TOUR[i][2]}});
+ for(const k in DRL)DRL[k].tasks.forEach((t,i)=>{t[0]=(m?MN.DRL[k]:EN0.DRL[k])[i]});
+ SCN.forEach(s=>Object.assign(s,src.SCN[s.id]));for(const k in EVT)EVT[k].n=src.EVT[k];SYMS.forEach(s=>{s.desc=src.DESC[s.id]||s.desc});
+ if(DR&&DR.sc)DR.s.desc=DR.sc.name+(m?' · скрипттэй дахин тоглолт':' · scripted replay')}
+applyLangData();
+
+/* ---- message translator: sentence rules for journal, coach, toasts, mentor, modals ---- */
+const RX=t=>new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\\\{\\\}/g,'([\\s\\S]*?)'),'g');
+const UPD={up:'дээш',down:'доош'};
+const MR=[
+ /* boot · source · live feed */
+ ['<b>Terminal online.</b> Real Binance prices for BTC, ETH, SOL and DOGE (SOURCE: LIVE BINANCE) or the practice simulator, seven scenarios, a news calendar and 10 Academy drills. Orders are always simulated: nothing here is real money.','<b>Терминал ажиллаж байна.</b> BTC, ETH, SOL, DOGE-ийн бодит Binance үнэ (SOURCE: LIVE BINANCE) эсвэл дадлагын симулятор, долоон сценари, мэдээний календарь, Академийн 10 дасгал. Захиалга үргэлж симуляц: энд бодит мөнгө огт байхгүй.'],
+ [/<b>Progress restored\.<\/b> (.+?) balance(?:, (\d+) open trades?)?, (\d+) closed trades?\./g,(m,b,n,c)=>`<b>Явц сэргээгдлээ.</b> Үлдэгдэл ${b}${n?`, ${n} нээлттэй арилжаа`:''}, ${c} хаагдсан арилжаа.`],
+ ['<b>LIVE BINANCE connected.</b> Real candles and prices for {}. Orders are still simulated: no real money.','<b>LIVE BINANCE холбогдлоо.</b> $1-ийн бодит лаа, бодит үнэ. Захиалга симуляц хэвээр: бодит мөнгө биш.'],
+ [/ (\d+) saved live positions? resumed\./g,' Хадгалсан $1 live позиц сэргэлээ.'],
+ ['<b>OFFLINE SIM.</b> {} Switched to the practice simulator so you can keep trading. Live positions are kept safe and resume when Binance is back.','<b>OFFLINE SIM.</b> $1 Арилжаагаа үргэлжлүүлэхийн тулд дадлагын симулятор руу шилжлээ. Live позицууд аюулгүй хадгалагдаж, Binance эргэж ирэхэд сэргэнэ.'],
+ ['Binance is not reachable from this browser ({}).','Энэ хөтчөөс Binance руу холбогдох боломжгүй ($1).'],
+ ['Lost the connection to Binance.','Binance-тай холболт тасарлаа.'],
+ ['Binance unreachable: running OFFLINE SIM','Binance холбогдохгүй: OFFLINE SIM ажиллаж байна'],
+ ['Live Binance prices connected','Binance-ийн бодит үнэ холбогдлоо'],
+ ['<b>SIMULATOR on.</b> Synthetic markets and scenarios.','<b>SIMULATOR асаалттай.</b> Загварчилсан зах ба сценариуд.'],
+ [/ (\d+) live positions? (?:are|is) parked and resumes? when you switch back to LIVE BINANCE\./g,' $1 live позиц түр хадгалагдсан, LIVE BINANCE руу буцахад сэргэнэ.'],
+ ['Real Binance market: candles close in real time','Binance-ийн бодит зах: лаа бодит цагаар хаагдана'],
+ /* account · persistence */
+ ['<b>Demo account reset to $10,000.</b> Open trades and pending orders cleared. Lessons, XP and your trade history are kept.','<b>Демо данс $10,000 болж шинэчлэгдлээ.</b> Нээлттэй арилжаа, хүлээгдэж буй захиалга цэвэрлэгдлээ. Хичээл, XP, арилжааны түүх хэвээр.'],
+ ['Account reset to $10,000. Same rules. Smaller size.','Данс $10,000 болж шинэчлэгдлээ. Дүрэм хэвээр. Хэмжээ бага.'],
+ ['Account reset to $10,000','Данс $10,000 болж шинэчлэгдлээ'],
+ ['Progress wiped. Back to $10,000 and zero XP.','Явц арчигдлаа. $10,000 ба тэг XP-ээс дахин эхэлнэ.'],
+ ['Wiped. Back to zero.','Арчигдлаа. Тэгээс эхэлнэ.'],
+ ['Backup downloaded','Нөөц хуулбар татагдлаа'],['That file is not a valid backup (JSON)','Энэ файл хүчинтэй нөөц (JSON) биш'],['That file is not a Trading Lab backup','Энэ файл Trading Lab-ийн нөөц биш'],
+ ['Could not store the backup','Нөөцийг хадгалж чадсангүй'],['Backup restored · reloading','Нөөц сэргээгдлээ · дахин ачаалж байна'],
+ ['Installing Trading Lab…','Trading Lab суулгаж байна…'],['Trading Lab installed: open it from your apps','Trading Lab суулгагдлаа: апп-уудаасаа нээгээрэй'],
+ [/^(.+?) balance · (\d+) open trades? · (\d+) closed · (\d+)\/10 lessons · (\d+) XP · chart settings$/g,'$1 үлдэгдэл · $2 нээлттэй арилжаа · $3 хаагдсан · $4/10 хичээл · $5 XP · графикийн тохиргоо'],
+ /* academy */
+ ['Survival License granted · +50 XP','Амьд үлдэх үнэмлэх олгогдлоо · +50 XP'],['Ruin drill passed · +50 XP','Дампуурлын дасгал давлаа · +50 XP'],
+ ['Drill task {} done ✓','Дасгалын $1-р даалгавар биеллээ ✓'],['Drill complete · {} · +40 XP','Дасгал дууслаа · $1 · +40 XP'],
+ ['Checkpoint passed · +50 XP','Шалгалт давлаа · +50 XP'],[' · Lesson {} unlocked',' · $1-р хичээл нээгдлээ'],
+ ['Locked: reach Academy Lesson 8 (Memecoins) first','Түгжээтэй: эхлээд Академийн 8-р хичээлд (Мемкойн) хүр'],
+ ['Locked: finish Stage {} first','Түгжээтэй: эхлээд $1-р үе шатыг дуусга'],
+ ["Locked: pass the previous lesson's checkpoint first",'Түгжээтэй: эхлээд өмнөх хичээлийн шалгалтыг дав'],
+ ['Drill complete! Open the checkpoint for Lesson {} to unlock the next lesson.','Дасгал дууслаа! Дараагийн хичээлийг нээхийн тулд $1-р хичээлийн шалгалтыг өг.'],
+ ['Drill started · Lesson {}: {}. Your tasks are in the bar above the chart.','Дасгал эхэллээ · $1-р хичээл: $2. Даалгаврууд чинь графикийн дээрх мөрөнд байна.'],
+ /* "what should I do right now?" */
+ ['<b>The account is blown.</b> Reset it from the pop-up, then read your performance review in the Risk Lab.','<b>Данс дампуурлаа.</b> Гарч ирсэн цонхноос шинэчлээд, Эрсдэлийн лаб дахь гүйцэтгэлийн дүгнэлтээ унш.'],
+ ['<b>Tilt lockout.</b> Order entry is frozen for a moment. Losing streaks are normal; revenge trades are not. Breathe.','<b>Тилт түгжээ.</b> Захиалга түр хаагдлаа. Дараалсан алдагдал хэвийн; өшөө авах арилжаа хэвийн биш. Амьсгаа ав.'],
+ [/<b>Set a stop-loss\.<\/b> Trade #(\d+) \((.+?)\) has none, so its loss is unlimited\. Drag its dashed entry line <b>(down|up)<\/b>, (?:below|above) the price, or press ✎ in the Trade tab and type a price\./g,(m,t,s,d)=>`<b>Stop-Loss буюу алдагдал зогсоох цэг тавь.</b> #${t} (${s}) арилжаанд stop алга, тиймээс алдагдал нь хязгааргүй. Тасархай орох шугамыг нь үнээс <b>${UPD[d]}</b> чир, эсвэл Trade таб дахь ✎-г дараад үнэ бич.`],
+ ['<b>Margin level {}%.</b> The broker closes everything at 50%. Close a trade or cut it in half (½) now.','<b>Маржины түвшин $1%.</b> Брокер 50%-д бүгдийг хаана. Одоо арилжаа хаа эсвэл хагасла (½).'],
+ ['<b>Too much risk.</b> #{} risks {}% of your account; pros risk about 1%. Press ½ in the Trade tab to halve it.','<b>Анхаар: Чи дансныхаа 2%-иас илүү эрсдэл хүлээлээ.</b> #$1 дансны $2%-ийг эрсдэлд оруулж байна; мэргэжлийнхэн 1% орчим эрсдэдэг. Trade таб дахь ½-г дарж хагасла.'],
+ [/<b>Manage the trade\.<\/b> #(\d+) (.+?) is (\S+) \((.+?)\)\. Stop and target are set, so the plan runs itself\. Never widen the stop\. /g,'<b>Арилжаагаа удирд.</b> #$1 $2 одоо $3 ($4). Stop ба target тавигдсан тул төлөвлөгөө өөрөө ажиллана. Stop-оо хэзээ ч холдуулж болохгүй. '],
+ ['You are up 1R or more: you may drag the stop to your entry price (break-even) to make it a free trade.','Чи 1R ба түүнээс дээш ашигтай байна: stop-оо орох үнэ рүү (break-even) чирээд эрсдэлгүй арилжаа болгож болно.'],
+ ['<b>Waiting for your order.</b> {} at {} only fills if price gets there. Drag its dashed line to move it, or ✕ to cancel.','<b>Захиалгаа хүлээж байна.</b> $1 ($2) зөвхөн үнэ тэнд хүрвэл биелнэ. Тасархай шугамыг чирж зөө, эсвэл ✕-ээр цуцал.'],
+ ['<b>Scenario finished.</b> Replay it from the Navigator, or click a live market in Market Watch.','<b>Сценари дууслаа.</b> Навигатораас дахин тогло, эсвэл Market Watch дээрх бодит зах дээр дар.'],
+ ['<b>The market is paused.</b> Press ▶ in the top bar (or Space) to let prices move.','<b>Зах зогссон байна.</b> Үнийг хөдөлгөхийн тулд дээд мөрний ▶ (эсвэл Space) дар.'],
+ ['<b>Turn on One-Click trading</b> with the cursor button in the top bar, or press New Order (F9).','<b>One-Click арилжааг асаа:</b> дээд мөрний курсор товч, эсвэл New Order (F9) дар.'],
+ [/<b>Place your first trade\.<\/b> Think the price will rise\? Click the green <b>BUY<\/b>\. Fall\? Click the red <b>SELL<\/b>\. Keep "SL\/TP auto" ticked so a stop-loss is attached\. ([\d.]+) lots is a tiny size, perfect for learning\./g,'<b>Анхны арилжаагаа нээ.</b> Үнэ өснө гэж бодож байна уу? Ногоон <b>BUY</b> дар. Унана гэж бодвол улаан <b>SELL</b> дар. Stop-loss автоматаар нэмэгдэхийн тулд "SL/TP auto"-г чагттай байлга. $1 лот бол сурахад тохиромжтой маш бага хэмжээ.'],
+ ['<b>Flat. Wait for a clear idea.</b> Last trade: grade {}, {}. Repeat the routine: idea → stop-loss → size to 1% → place. Want structure? Start the next drill in the Navigator.','<b>Позиц алга. Тодорхой санаа хүлээ.</b> Сүүлийн арилжаа: үнэлгээ $1, $2. Дэг журмаа давт: санаа → stop-loss → 1%-ийн хэмжээ → байршуулах. Бүтэцтэй дадлага хүсвэл Навигатораас дараагийн дасгалыг эхлүүл.'],
+ /* coach: market read */
+ [/Trend on (\w+): EMA 20 is (above|below) EMA 50, so the short-term trend points <b>(up|down)<\/b>\. (Buyers|Sellers) have the upper hand( \(tick EMA 20 \/ 50 in the Navigator to see the lines\))?\./g,(m,tf,ab,ud,w,h)=>`${tf} дээрх тренд: EMA 20 нь EMA 50-аас ${ab==='above'?'дээр':'доор'} байгаа тул богино хугацааны тренд <b>${ud==='up'?'өсөх':'унах'}</b> чиглэлтэй. ${w==='Buyers'?'Худалдан авагчид':'Худалдагчид'} давуу байна${h?' (шугамуудыг харахын тулд Навигатор дээр EMA 20 / 50-г чагтал)':''}.`],
+ [/The last (\w+) candle \((.+?)\) closed <b>(green, up|red, down)<\/b> (\S+?%)\./g,(m,tf,d,c,p)=>`Сүүлийн ${tf} лаа (${d}) <b>${c[0]==='g'?'ногоон, өсөлттэй':'улаан, уналттай'}</b> хаагдлаа: ${p}.`],
+ [' It was {}× bigger than usual: a strong push. Chasing it is risky.',' Ердийнхөөс $1 дахин том байлаа: хүчтэй түлхэлт. Үүнийг хөөх эрсдэлтэй.'],
+ [' Long upper wick: buyers tried higher but got pushed back.',' Дээшээ урт сүүл: худалдан авагчид өндөрт гаргах гэж оролдсон ч буцаагдлаа.'],
+ [' Long lower wick: sellers tried lower but buyers stepped in.',' Доошоо урт сүүл: худалдагчид доош түлхэх гэсэн ч худалдан авагчид орж ирлээ.'],
+ [' Tiny body: indecision, nobody won.',' Жижигхэн бие: шийдэмгүй байдал, хэн ч ялаагүй.'],
+ [/Your (BUY|SELL) #(\d+) is (\S+?)(?: \((\S+?)\))?\. (?:It has no stop-loss\.|The stop is (\S+?)R away)(?:, the target (\S+?)R away\.|\.)?/g,(m,sd,tk,v,r,s,t)=>`Чиний ${sd} #${tk} одоо ${v}${r?` (${r})`:''}. ${s===undefined?'Stop-loss байхгүй.':`Stop ${s}R зайтай${t!==undefined?`, target ${t}R зайтай.`:'.'}`}`],
+ [/The spread on (.+?) is (.+?)( points)?(: wider than normal \(news or a thin market\), so entering now costs extra\.|: normal\. That is your cost to get in and out\.)/g,(m,s,v,p,w)=>`${s}-ийн спред ${v}${p?' пункт':''}${w.startsWith(': wider')?': ердийнхөөс өргөн (мэдээ эсвэл нимгэн зах), одоо орох нь илүү зардалтай.':': хэвийн. Энэ бол орох, гарах зардал чинь.'}`],
+ ['Volatility check: a typical {} candle moves about {}. A stop closer than that will probably be hit by noise.','Хэлбэлзлийн шалгалт: ердийн $1 лаа ойролцоогоор $2 хөдөлдөг. Үүнээс ойр stop шуугианд цохигдох магадлалтай.'],
+ ['Next news: <b>{}</b> in {}. It moves {}. Expect a sudden jump; spreads widen a minute before.','Дараагийн мэдээ: <b>$1</b>, $2-ийн дараа. $3-г хөдөлгөнө. Гэнэтийн үсрэлт хүлээ; спред нэг минутын өмнө тэлнэ.'],
+ /* coach: events */
+ [/You (BOUGHT|SOLD) ([\d.]+) lots of (.+?) at (\S+?) \((?:buyers pay the Ask|sellers get the Bid)\)\. It starts slightly negative: that is the spread\. /g,(m,d,l,s,p)=>`Чи ${s} ${l} лот ${d==='BOUGHT'?'BUY':'SELL'} хийлээ, үнэ ${p} (${d==='BOUGHT'?'авагч Ask үнийг төлдөг':'зарагч Bid үнийг авдаг'}). Бага зэрэг хасахаар эхэлнэ: энэ бол спред. `],
+ ['Your stop at {} caps the loss near {}, {}% of the account.','Stop $1 дээр байгаа тул алдагдал ойролцоогоор $2, дансны $3%-иар хязгаарлагдана.'],
+ ['<b>No stop-loss:</b> nothing limits this loss. Drag the entry line to add one.','<b>Stop-loss байхгүй:</b> энэ алдагдлыг юу ч хязгаарлахгүй. Орох үнийн шугамыг чирж нэмээрэй.'],
+ ['Pending {} placed at {}. It waits as a dashed line and only fills if price reaches it.','Хүлээгдэж буй $1 захиалга $2 дээр байршлаа. Тасархай шугам болж хүлээгээд, үнэ хүрвэл л биелнэ.'],
+ ['Your {} just filled at {}: price came to your level.','Чиний $1 захиалга $2 дээр биелэв: үнэ чиний түвшинд ирлээ.'],
+ ['The stop-loss closed #{}: {}. A small, planned loss. That is the stop doing its job.','Stop-loss #$1-ийг хаалаа: $2. Жижиг, төлөвлөсөн алдагдал. Stop яг үүргээ гүйцэтгэлээ.'],
+ ['Target hit on #{}: {}. The plan paid. Repeat the routine, not the excitement.','#$1 target-даа хүрлээ: $2. Төлөвлөгөө үр дүнгээ өглөө. Сэтгэлийн хөөрлийг биш, дэг журмаа давт.'],
+ ['Price jumped straight past your stop (a gap), so #{} filled worse: {}. That is slippage. Stops are not guaranteed in fast markets.','Үнэ stop-ыг чинь шууд үсэрч гарсан (gap) тул #$1 муу үнээр биелэв: $2. Энэ бол slippage. Хурдан зах дээр stop баталгаатай биш.'],
+ ['The broker force-closed #{}: the margin ran out. Too much size for this account.','Брокер #$1-ийг албадан хаалаа: маржин дууссан. Энэ дансанд хэт том хэмжээ.'],
+ ['You closed #{} by hand: {}. Grade {}: the grade judges your process, not your luck.','Чи #$1-ийг гараар хаалаа: $2. Үнэлгээ $3: үнэлгээ азыг биш, процессыг чинь дүгнэдэг.'],
+ ['You removed the stop-loss. The possible loss is now unlimited.','Чи stop-loss-оо устгалаа. Боломжит алдагдал одоо хязгааргүй.'],
+ ['Stop-loss set at {}. Now the worst case is known.','Stop-loss $1 дээр тавигдлаа. Одоо хамгийн муу хувилбар тодорхой.'],
+ ['Stop moved closer to price: you now risk less. Good management.','Stop үнэд ойртлоо: одоо бага эрсдэлтэй. Сайн удирдлага.'],
+ ['You moved the stop further away. That raises the loss you agreed to, the #1 beginner mistake.','Чи stop-оо холдууллаа. Энэ нь зөвшөөрсөн алдагдлаа өсгөж буй хэрэг: эхлэгчдийн №1 алдаа.'],
+ ['News in 1 minute: <b>{}</b>. Prices may jump and spreads are widening. Beginners usually wait until it settles.','1 минутын дараа мэдээ: <b>$1</b>. Үнэ үсэрч магадгүй, спред тэлж байна. Эхлэгчид ихэвчлэн тогтворжихыг хүлээдэг.'],
+ [/<b>([^<]+?)<\/b> came out (as expected|above forecast|below forecast)\. Prices just jumped: that is volatility\. Trades with a stop are protected; trades without are not\./g,(m,n,w)=>`<b>${n}</b> ${w==='as expected'?'хүлээлтийн дагуу':w==='above forecast'?'таамгаас өндөр':'таамгаас бага'} гарлаа. Үнэ дөнгөж үсэрлээ: энэ бол хэлбэлзэл. Stop-той арилжаа хамгаалагдсан, stop-гүй нь үгүй.`],
+ ['Margin call: losses have eaten most of your deposit. Close or shrink a trade, or the broker closes everything at 50%.','Margin call: алдагдал барьцааны ихэнхийг идчихлээ. Арилжаагаа хаа эсвэл багасга, эс бөгөөс брокер 50%-д бүгдийг хаана.'],
+ ['Stop out: the broker closed every trade because the margin level fell to 50%.','Stop out: маржины түвшин 50% хүртэл унасан тул брокер бүх арилжааг хаалаа.'],
+ ['Scenario: <b>{}</b>. {} Press ▶ to play it, or ⏭ to jump one candle.','Сценари: <b>$1</b>. $2 Тоглуулахын тулд ▶, нэг лаа алгасахын тулд ⏭ дар.'],
+ ['Scenario over. Read the debrief: what would a careful trader have done?','Сценари дууслаа. Дүгнэлтийг унш: болгоомжтой трейдер юу хийх байсан бэ?'],
+ ['Tilt lockout: too many losses or rule breaks too quickly. Order entry is frozen for 45 seconds. Breathe.','Тилт түгжээ: хэт олон алдагдал эсвэл дүрмийн зөрчил хэт хурдан гарлаа. Захиалга 45 секунд хаагдлаа. Амьсгаа ав.'],
+ ['The terminal paused this order: {}. Read why before you decide.','Терминал энэ захиалгыг түр зогсоолоо: $1. Шийдэхээсээ өмнө шалтгааныг нь унш.'],
+ ['Timeframe {}: each candle now covers {}.','Цагийн хүрээ $1: одоо лаа бүр = $2.'],
+ ['Now charting <b>{}</b>: {}.','Одоо графикт: <b>$1</b> · $2.'],
+ ['Coach on. I will explain what happens on this chart in plain English.','Коуч асаалттай. Энэ график дээр юу болж байгааг энгийн үгээр тайлбарлая.'],
+ /* journal: orders and fills */
+ ['#{} gapped through the stop: no liquidity at {}. Filled at {}.','#$1 stop-ыг үсэрч гарлаа: $2 үнэд liquidity байсангүй. $3 дээр биелэв.'],
+ [/<b>([^<]+?)<\/b> in 1 minute\. Spreads widening on (.+?)\.(?= |$)/g,'<b>$1</b> 1 минутын дараа. Спред тэлж байна: $2.'],
+ [/ (\d+) open positions? exposed(, not all with a stop)?\./g,(m,n,ns)=>` ${n} нээлттэй позиц эрсдэлд байна${ns?', заримд нь stop алга':''}.`],
+ [/<\/b> vs (.+?) forecast \((in line|above forecast|below forecast)\)\. Volatility spike: /g,(m,f,w)=>`</b>, таамаг ${f} (${w==='in line'?'таамагтай ижил':w==='above forecast'?'таамгаас өндөр':'таамгаас бага'}). Хэлбэлзэл огцом өслөө: `],
+ ['Fast-forwarded to 10 s before <b>{}</b>. Press play to trade the release.','<b>$1</b> гарахаас 10 секундын өмнө хүртэл гүйлгэлээ. Мэдээг арилжаалахын тулд ▶ дар.'],
+ ['<b>Stop out.</b> Margin level {}% hit the 50% floor. The broker closed every position at market.','<b>Stop out.</b> Маржины түвшин $1% болж 50%-ийн доод хязгаарт хүрлээ. Брокер бүх позицийг зах зээлийн үнээр хаалаа.'],
+ ['Stop out: all positions closed','Stop out: бүх позиц хаагдлаа'],
+ ['<b>Margin call.</b> Margin level {}%. Stop-out at 50%: cut size or tighten risk now.','<b>Margin call.</b> Маржины түвшин $1%. 50%-д stop-out болно: хэмжээгээ багасга эсвэл эрсдэлээ одоо чангал.'],
+ ['Margin call: level {}%','Margin call: түвшин $1%'],
+ ['<b>Tilt lockout.</b> You are trading emotions, not setups. Order entry frozen for 45 seconds.','<b>Тилт түгжээ.</b> Чи setup биш, сэтгэл хөдлөлөөрөө арилжаалж байна. Захиалга 45 секунд хаагдлаа.'],
+ ['Tilt lockout: 45 s','Тилт түгжээ: 45 сек'],['Tilt lockout active','Тилт түгжээ идэвхтэй'],
+ [' placed · risk ',' байршлаа · эрсдэл '],[' · flags: ',' · зөрчил: '],[' with flags: ',' · зөрчилтэй: '],[' · risk ',' · эрсдэл '],[' · plan ',' · төлөвлөгөө '],
+ ['Above 2%: not a disciplined trade.','2%-иас дээш: сахилгатай арилжаа биш.'],['Plan set. Let it work.','Төлөвлөгөө бэлэн. Ажиллах боломж өг.'],['Let it work.','Ажиллах боломж өг.'],
+ [' rejected at trigger: not enough free margin ({} needed).',' идэвхжих үед татгалзагдлаа: чөлөөт маржин хүрэлцэхгүй ($1 хэрэгтэй).'],
+ [' triggered @ ',' идэвхжлээ @ '],[/ cancelled\./g,' цуцлагдлаа.'],['Invalid price.','Буруу үнэ.'],
+ [/: a (buy|sell) (limit|stop) must sit (below|above) the current price\./g,(m,s,k,w)=>`: ${s[0].toUpperCase()+s.slice(1)} ${k[0].toUpperCase()+k.slice(1)} нь одоогийн үнээс ${w==='below'?'доор':'дээр'} байх ёстой.`],
+ [/: (stop|target) is on the wrong side of the order price\./g,': $1 захиалгын үнийн буруу талд байна.'],
+ [/: (stop|target) must sit (below|above) the current price\./g,(m,k,w)=>`: ${k} нь одоогийн үнээс ${w==='below'?'доор':'дээр'} байх ёстой.`],
+ [' price → ',' үнэ → '],['→ none','→ байхгүй'],
+ [': stop widened past the plan.</b> That level was supposed to prove you wrong. Moving it is hope.',': stop төлөвлөгөөнөөс холдлоо.</b> Тэр түвшин санаа чинь буруу гэдгийг батлах ёстой байсан. Түүнийг зөөх бол итгэл найдвар.'],
+ [' partial close ',' хэсэгчлэн хаалаа '],['. Runner: ','. Үлдсэн: '],[/ lots\./g,' лот.'],
+ [' · grade <b>',' · үнэлгээ <b>'],[' · +30 XP for process',' · процессын төлөө +30 XP'],['<b>Scenario · ','<b>Сценари · '],
+ [/Removed (\d+) S\/R lines? from (.+?)\./g,'$2 дээрх $1 S/R шугамыг устгалаа.'],
+ ['1% risk needs more margin than you have free at 1:{}. Volume capped at {} lots, so real risk is under 1%.','1:$1 хөшүүрэгт 1%-ийн эрсдэл чөлөөт маржинаас илүүг шаардаж байна. Хэмжээг $2 лотоор хязгаарласан тул бодит эрсдэл 1%-иас бага.'],
+ ['Even 0.01 lots breaks 1% with this stop. Skip the trade or find a tighter setup.','Энэ stop-той бол 0.01 лот ч 1%-иас давна. Арилжааг алгас эсвэл илүү нарийн setup ол.'],
+ ['S/R line at {} on {}. Drag to move · ✕ or double-click to delete.','$2 дээр $1 түвшинд S/R шугам татлаа. Чирж зөө · ✕ эсвэл давхар дарж устга.'],
+ ['Scenario finished: replay it or pick another market','Сценари дууссан: дахин тогло эсвэл өөр зах сонго'],['Scenario finished: replay it or pick another','Сценари дууссан: дахин тогло эсвэл өөрийг сонго'],
+ ['No S/R lines on this symbol','Энэ symbol дээр S/R шугам алга'],['That trade is already closed','Энэ арилжаа аль хэдийн хаагдсан'],
+ /* order errors */
+ ['Spot market: no shorting.','Spot зах: short хийх боломжгүй.'],['Spot market: no shorting','Spot зах: short хийх боломжгүй'],
+ ['Volume must be at least 0.01 lots.','Хэмжээ дор хаяж 0.01 лот байх ёстой.'],
+ ['Set the pending price (type it or pick it on the chart).','Хүлээгдэж буй захиалгын үнийг тавь (бич эсвэл графикаас сонго).'],
+ ['A buy limit must sit below the ask.','Buy limit нь Ask-аас доор байх ёстой.'],['A sell limit must sit above the bid.','Sell limit нь Bid-ээс дээр байх ёстой.'],
+ ['A buy stop must sit above the ask.','Buy stop нь Ask-аас дээр байх ёстой.'],['A sell stop must sit below the bid.','Sell stop нь Bid-ээс доор байх ёстой.'],
+ ['Not enough free margin ({} free, {} needed).','Чөлөөт маржин хүрэлцэхгүй ($1 чөлөөтэй, $2 хэрэгтэй).'],
+ ['A buy stop-loss must sit below the entry.','BUY-ийн stop-loss орох үнээс доор байх ёстой.'],['A sell stop-loss must sit above the entry.','SELL-ийн stop-loss орох үнээс дээр байх ёстой.'],
+ ['A buy take-profit must sit above the entry.','BUY-ийн take-profit орох үнээс дээр байх ёстой.'],['A sell take-profit must sit below the entry.','SELL-ийн take-profit орох үнээс доор байх ёстой.'],
+ ['Set the pending price first.','Эхлээд хүлээгдэж буй үнийг тавь.'],['Set a stop first: 2R is measured from it.','Эхлээд stop тавь: 2R түүнээс хэмжигдэнэ.'],['Set a stop first: size comes from the stop.','Эхлээд stop тавь: хэмжээ stop-оос тооцогдоно.'],
+ /* mentor */
+ ['MENTOR FEEDBACK','ЗӨВЛӨГЧИЙН ҮНЭЛГЭЭ'],
+ ['<b>No stop-loss.</b> Nothing limits your loss if price turns against you. Decide where you are wrong before you click.','<b>Stop-Loss байхгүй.</b> Үнэ эсрэг эргэвэл алдагдлыг чинь юу ч хязгаарлахгүй. Товч дарахаасаа өмнө хаана буруу болохоо шийд.'],
+ ['<b>Stop-loss set</b> at {}. Your worst case is known: about {}.','<b>Сайн байна! Stop-Loss зөв байрлуулсан байна</b> ($1). Хамгийн муу хувилбар тодорхой: ойролцоогоор $2.'],
+ ['<b>Risking {}%</b> of the account on one trade. Pros risk 1–2%. A few losses like this would wipe out weeks of work.','<b>Анхаар: Чи дансныхаа $1%-ийг</b> нэг арилжаанд эрсдэлд оруулж байна. Мэргэжлийнхэн 1–2% л эрсдэдэг. Ийм хэдхэн алдагдал хэдэн долоо хоногийн хөдөлмөрийг арчина.'],
+ ['<b>Risk is {}%</b>, above the 2% limit. Make the trade smaller so a loss costs at most 1–2%.','<b>Анхаар: Чи дансныхаа 2%-иас илүү эрсдэл хүлээлээ</b> ($1%). Алдагдал хамгийн ихдээ 1–2% байхаар арилжаагаа багасга.'],
+ [/<b>Risk (\S+?)%<\/b> of the account: (well inside|within) the 1–2% rule\. You can be wrong many times in a row and still be here\./g,(m,r,w)=>`<b>Эрсдэл ${r}%:</b> 1–2%-ийн дүрмийн ${w==='within'?'хүрээнд':'дотор, аюулгүй'}. Олон удаа дараалан буруу байсан ч чи тоглоомонд үлдэнэ.`],
+ ['<b>Buying at RSI {}.</b> Price already ran hard, so you may be buying from people taking profit. Waiting for a pullback gives a better price.','<b>RSI $1 дээр BUY хийж байна.</b> Үнэ аль хэдийн хүчтэй өссөн тул ашгаа авч буй хүмүүсээс худалдаж авч магадгүй. Буцалтыг хүлээвэл илүү сайн үнэ олно.'],
+ ['<b>Selling at RSI {}.</b> Price already fell hard; sellers may be exhausted. Chasing the bottom often catches the bounce.','<b>RSI $1 дээр SELL хийж байна.</b> Үнэ аль хэдийн хүчтэй унасан; худалдагчид ядарсан байж магадгүй. Ёроолыг хөөвөл ихэвчлэн сэргэлтэд баригддаг.'],
+ ['<b>Chasing an extended candle.</b> The move happened before you clicked. Late entries need far stops or get shaken out.','<b>Сунасан лааг хөөж байна.</b> Хөдөлгөөн чамайг дарахаас өмнө болчихсон. Хоцорсон орох цэг хол stop шаарддаг, эс бөгөөс сэгсрэгдэж гардаг.'],
+ ['<b>Entry timing is calm:</b> RSI {} is not stretched, so you are not chasing.','<b>Орох цаг тайван:</b> RSI $1 сунаагүй, тиймээс чи хөөцөлдөөгүй байна.'],
+ ['<b>1:{} reward-to-risk.</b> Your target pays {}× what the stop costs, so you can win less than half your trades and still grow.','<b>1:$1 ашиг/эрсдэл.</b> Target чинь stop-ын зардлаас $2 дахин их өгнө, тиймээс арилжааныхаа талаас бага хувьд ялсан ч өснө.'],
+ ['<b>Target is smaller than the stop</b> (1:{}). You would need to win most trades just to break even.','<b>Target нь stop-оос бага</b> (1:$1). Зүгээр тэнцэхийн тулд ч ихэнх арилжаандаа ялах хэрэгтэй болно.'],
+ ['<b>No take-profit.</b> Pick where you cash out now, before emotions pick for you.','<b>Take-profit байхгүй.</b> Сэтгэл хөдлөл чамд сонгож өгөхөөс өмнө хаана ашгаа авахаа одоо сонго.'],
+ ['<b>Revenge trade.</b> Right after a loss and bigger than before. The last trade is over; do not size up to win it back.','<b>Өшөө авах арилжаа.</b> Алдагдлын дараа шууд, өмнөхөөсөө том. Өмнөх арилжаа дууссан; буцааж авах гэж хэмжээгээ бүү өсгө.'],
+ ['Fix Risk / Add SL','Эрсдэл засах / SL нэмэх'],['>Fix Risk<','>Эрсдэл засах<'],['Full autopsy','Бүрэн задлан шинжилгээ'],['Closed #','Хаагдсан #'],['Fixed #','Зассан #'],
+ ['Stop-loss added right after entry with Fix: better late than never.','Орсны дараа Fix-ээр stop-loss нэмсэн: огт хийхгүй байснаас хоцорсон ч дээр.'],
+ ['You had a stop-loss from the first second.','Сайн байна! Stop-Loss эхний секундээс зөв байрлуулсан байна.'],
+ ['No stop at entry: the loss was never capped.','Орохдоо stop тавиагүй: алдагдал огт хязгаарлагдаагүй.'],
+ ['Risk was {}%: inside the 2% rule.','Эрсдэл $1% байсан: 2%-ийн дүрмийн дотор.'],['Risk was {}%: above the 2% rule.','Анхаар: эрсдэл $1% байсан, 2%-ийн дүрмээс илүү.'],
+ ['Planned reward was only {}× the risk; aim for 1.5–2× or more.','Төлөвлөсөн ашиг эрсдэлээс ердөө $1 дахин их байсан; 1.5–2 дахин буюу түүнээс дээш онил.'],
+ ['Planned reward was {}× the risk.','Төлөвлөсөн ашиг эрсдэлээс $1 дахин их байсан.'],
+ ['No planned target, so no plan to judge.','Төлөвлөсөн target байхгүй тул дүгнэх төлөвлөгөө алга.'],
+ ['No rule breaks: no chasing, no revenge, no oversizing.','Дүрмийн зөрчилгүй: хөөцөлдөөгүй, өшөө аваагүй, хэт том хэмжээгүй.'],['Rule broken: {}.','Дүрэм зөрчсөн: $1.'],
+ ['Exited at your stop or target: you let the plan work.','Stop эсвэл target дээрээ гарсан: төлөвлөгөөгөө ажиллуулсан.'],
+ ['You moved the stop further away: that is hope, not a plan.','Чи stop-оо холдуулсан: энэ төлөвлөгөө биш, итгэл найдвар.'],
+ ['The broker force-closed it (stop-out): size was too big.','Брокер албадан хаасан (stop-out): хэмжээ хэт том байсан.'],
+ ['Closed by hand before the stop or target.','Stop эсвэл target-аас өмнө гараар хаасан.'],
+ ['Good loss: right process, unlucky outcome.','Сайн алдагдал: процесс зөв, үр дүн азгүй.'],['Lucky win: the process would lose over time.','Азын ялалт: энэ процесс удаан хугацаанд алдагдал авчирна.'],
+ [/^Done: ([\s\S]*)\.$/g,(m,x)=>`Хийгдсэн: ${x.replace(/stop-loss added at /g,'stop-loss нэмэгдсэн: ').replace(/target at /g,'target: ').replace(/size cut to (\S+) lots/g,'хэмжээ $1 лот болж багассан').replace('nothing to change','өөрчлөх зүйл алга')}.`],
+ [/Risk is now <b>(\S+?)%<\/b> of the account(: inside the 2% rule\.|\.) Next time set the stop before you click\./g,(m,r,i)=>`Эрсдэл одоо дансны <b>${r}%</b>${i.length>1?': 2%-ийн дүрмийн дотор.':'.'} Дараагийн удаа товч дарахаасаа өмнө stop-оо тавь.`],
+ /* reality check · blown · scenario end · autopsy */
+ ['Reality check</h2>','Бодит байдлын шалгалт</h2>'],
+ [/<p class="lead">This (order|pending order) on <b>(.+?)<\/b> risks <b class="neg">(.+?)%<\/b> of equity \((.+?)\)\.<\/p>/g,(m,o,s,r,v)=>`<p class="lead"><b>${s}</b> дээрх энэ ${o==='order'?'захиалга':'хүлээгдэж буй захиалга'} эквитийн <b class="neg">${r}%</b>-ийг (${v}) эрсдэлд оруулж байна.</p>`],
+ ['<b>Undefined risk</b>','<b>Тодорхойгүй эрсдэл</b>'],['<b>Size too big for any edge</b>','<b>Ямар ч давуу талд хэт том хэмжээ</b>'],['<b>Stacked exposure</b>','<b>Овоорсон эрсдэл</b>'],
+ ['<b>Chasing a candle that already left</b>','<b>Аль хэдийн явчихсан лааг хөөж байна</b>'],['<b>Revenge trading</b>','<b>Өшөө авах арилжаа</b>'],['<b>The broker closes you first</b>','<b>Брокер чамайг түрүүлж хаана</b>'],
+ ['No stop means the realistic worst case is <em>{}</em>, {}% of equity: price to zero or a broker stop-out.','Stop байхгүй бол бодит хамгийн муу хувилбар нь <em>$1</em>, эквитийн $2%: үнэ тэг болох эсвэл брокерын stop-out.'],
+ ['"I\'ll watch it" is hope running your risk. Undefined risk = undefined size = gambling.','"Би харж байя" гэдэг нь эрсдэлийг чинь итгэл найдвар удирдаж байна гэсэн үг. Тодорхойгүй эрсдэл = тодорхойгүй хэмжээ = мөрийтэй тоглоом.'],
+ ['One loss costs <em>{}%</em>. {} losses in a row halve the account.','Нэг алдагдал <em>$1%</em>-ийн үнэтэй. Дараалсан $2 алдагдал дансыг хагасална.'],
+ ['Big size is an attempt to make one trade fix the week. The market does not care what you need.','Том хэмжээ бол нэг арилжаагаар бүх долоо хоногоо засах гэсэн оролдлого. Зах зээлд чиний хэрэгцээ хамаагүй.'],
+ ['Total open risk would be <em>{}%</em> of equity across {} positions.','Нийт нээлттэй эрсдэл $2 позицоор эквитийн <em>$1%</em> болно.'],
+ ['Adding is fine when planned. Piling on to average down or chase is how correlated losses land all at once.','Төлөвлөсөн бол нэмэх нь зүгээр. Дундаж үнээ буулгах эсвэл хөөх гэж овоолох нь хамааралтай алдагдлыг нэг дор буулгадаг.'],
+ ['You tagged yourself FOMO. Believe you.','Чи өөрийгөө FOMO гэж тэмдэглэсэн. Өөртөө итгэ.'],
+ ['Price ran <em>{}× ATR</em> in 5 candles your way. You are buying from the people who were early.','Үнэ 5 лаанд чиний чиглэлд <em>$1× ATR</em> явчихсан. Чи эрт орсон хүмүүсээс худалдаж авч байна.'],
+ ['Late entries force a far stop (huge risk) or a tight one inside noise. Your FOMO is their exit liquidity.','Хоцорсон орох цэг хол stop (асар их эрсдэл) эсвэл шуугиан дундах нарийн stop шаарддаг. Чиний FOMO бол тэдний гарцын liquidity.'],
+ ['You tagged yourself Revenge.','Чи өөрийгөө Revenge гэж тэмдэглэсэн.'],
+ ['You lost {} s ago and are now risking <em>{}×</em> more.','Чи $1 секундын өмнө алдаад одоо <em>$2×</em> илүү эрсдэж байна.'],
+ ['The last trade is over. Sizing up to win it back turns a normal losing streak into a blown account.','Өмнөх арилжаа дууссан. Буцааж авах гэж хэмжээгээ өсгөх нь ердийн дараалсан алдагдлыг дампуурсан данс болгодог.'],
+ ['Stop-out ≈ <em>{}</em> sits between entry and your stop at {}. Your stop can never fire.','Stop-out ≈ <em>$1</em> нь орох үнэ ба $2 дахь stop-ын хооронд байна. Stop чинь хэзээ ч ажиллахгүй.'],
+ ['Too much volume or leverage for this stop. Cut size.','Энэ stop-д хэт их хэмжээ эсвэл хөшүүрэг. Хэмжээгээ багасга.'],
+ ['<em>Psychology</em> · ','<em>Сэтгэл зүй</em> · '],
+ ['Coin-flip odds alone: a 6-loss streak shows up in {}% of 100-trade runs, an 8-loss streak in {}%. Streaks are guaranteed. Size decides whether you survive them.','Зоос шидэхтэй адил магадлалаар ч 100 арилжааны $1%-д 6 дараалсан алдагдал, $2%-д 8 дараалсан алдагдал гардаг. Дараалсан алдагдал заавал ирнэ. Амьд үлдэх эсэхийг хэмжээ шийднэ.'],
+ ['Account blown</h2>','Данс дампуурлаа</h2>'],
+ ['Balance <b>{}</b>, down {}%. A prop desk would have cut you at −10%.','Үлдэгдэл <b>$1</b>, $2%-иар буурсан. Prop desk чамайг −10%-д л зогсоох байсан.'],
+ ['Nobody blows up from one bad trade. You blow up from size that turns ordinary losing streaks into holes. Read your performance review before you reset.','Нэг муу арилжаанаас хэн ч дампуурдаггүй. Ердийн дараалсан алдагдлыг гүн нүх болгодог хэмжээнээс л дампуурдаг. Шинэчлэхээсээ өмнө гүйцэтгэлийн дүгнэлтээ унш.'],
+ ['No trades. Sometimes that is the edge. Practise planned risk too.','Арилжаа алга. Заримдаа энэ л давуу тал. Төлөвлөсөн эрсдэлээр бас дадлага хий.'],
+ ['Autopsy · #','Задлан шинжилгээ · #'],
+ ['Good loss. Process was right; the outcome is noise.','Сайн алдагдал. Процесс зөв байсан; үр дүн бол шуугиан.'],['Clean execution. Repeat this a thousand times.','Цэвэр гүйцэтгэл. Үүнийг мянга давт.'],
+ ['Lucky win. Repeat this process and the math eventually collects.','Азын ялалт. Энэ процессыг давтвал математик эцэст нь төлбөрөө авна.'],['Process and outcome both failed. Fix the process first.','Процесс ч, үр дүн ч бүтэлгүйтсэн. Эхлээд процессоо засах хэрэгтэй.'],
+ [' · process {}/100',' · процесс $1/100'],
+ /* risk lab: coach read */
+ [/Disciplined: (\d+) trades, (.+?)\. Reckless: (\d+) trades, (\S+?)\.( That is the price tag of breaking rules\.)?$/g,(m,a,b,c,d,e)=>`Сахилгатай: ${a} арилжаа, ${b}. Сахилгагүй: ${c} арилжаа, ${d}.${e?' Дүрэм зөрчихийн үнэ энэ.':''}`],
+ [/(\d+) loss(?:es)? went past −1\.3R: liquidations, gaps or widened stops\. A stop is a promise\./g,'$1 алдагдал −1.3R-аас давсан: liquidation, gap эсвэл холдуулсан stop. Stop бол амлалт.'],
+ ['Average winner only {}R. You cut winners early.','Ялалтын дундаж ердөө $1R. Чи ашигтай арилжаагаа эрт хаадаг.'],
+ ['Winners gave back {}R on average from their best point (MFE). Consider partials or trailing stops.','Ашигтай арилжаанууд хамгийн сайн цэгээсээ (MFE) дунджаар $1R буцааж өгсөн. Хэсэгчлэн хаах эсвэл дагадаг stop ашиглахыг бод.'],
+ ['Widened a stop {}×. The most expensive habit in trading.','Stop-оо $1 удаа холдуулсан. Арилжааны хамгийн үнэтэй зуршил.'],
+ ['Worst mindset: "{}" at {}. When you feel it, close the terminal.','Хамгийн муу сэтгэл байдал: "$1", $2. Үүнийг мэдэрмэгц терминалаа хаа.'],
+ ['Process is consistent. Collect 30+ trades before trusting the expectancy number.','Процесс тогтвортой байна. Expectancy-д итгэхээсээ өмнө 30+ арилжаа цуглуул.'],
+ ['Sample size {}. Under 30 trades, expectancy is mostly noise.','Түүврийн хэмжээ $1. 30-аас доош арилжаанд expectancy ихэвчлэн шуугиан.'],
+ /* close reasons, flags and event names (also inside stored English logs) */
+ [/Manual close/g,'Гараар хаасан'],[/Partial close/g,'Хэсэгчлэн хаасан'],[/Stop \(gapped\)/g,'Stop (gap)'],[/Scenario end\b/g,'Сценарийн төгсгөл'],[/Scenario replaced/g,'Сценари солигдсон'],[/Risk reduced/g,'Эрсдэл бууруулсан'],[/Source switched/g,'Эх сурвалж солигдсон'],
+ [/No stop-loss/g,'Stop-Loss байхгүй'],[/Oversized >5%/g,'Хэт том >5%'],[/FOMO chase/g,'FOMO: хөөцөлдсөн'],[/Revenge trade/g,'Өшөө авах арилжаа'],[/Stop behind stop-out/g,'Stop нь stop-out-ын цаана'],[/Widened stop/g,'Stop-оо холдуулсан'],[/Stacked risk >6%/g,'Нийт эрсдэл >6%'],
+ [/US CPI y\/y/g,'АНУ-ын CPI (инфляц) ж/ж'],[/MEME Token Unlock/g,'MEME токены түгжээ тайлалт'],[/BTC ETF Net Flows/g,'BTC ETF-ийн цэвэр урсгал'],[/Non-Farm Payrolls/g,'АНУ-ын ажлын байр (NFP)'],[/NVDA Earnings \(EPS\)/g,'NVDA ашгийн тайлан (EPS)'],[/FOMC Rate Decision/g,'FOMC хүүгийн шийдвэр'],[/ECB Rate Decision/g,'ECB хүүгийн шийдвэр']
+].map(([a,b])=>[typeof a==='string'?RX(a):a,b]);
+const TRC=new Map();
+function trMsg(h){if(LANG!=='mn'||h==null||h==='')return h;h=String(h);if(!/[A-Za-z]{2}/.test(h))return h;const c=TRC.get(h);if(c!==undefined)return c;let o=h;
+ for(const[re,rp]of MR){re.lastIndex=0;if(re.test(o)){re.lastIndex=0;o=o.replace(re,rp)}}
+ if(TRC.size>3000)TRC.clear();TRC.set(h,o);return o}
+window.__trMsg=trMsg;
+
+/* ---- DOM labels: exact dictionary + anchored patterns, applied by a walker and a MutationObserver ---- */
+const MN_D=new Map(Object.entries({
+ 'Terminal':'Терминал','Academy':'Академи','Risk Lab':'Эрсдэлийн лаб','GUIDE:':'ЗААВАР:','SOURCE':'ҮНЭ','Coach':'Коуч','New Order':'Шинэ захиалга','SAVE / RESET':'ХАДГАЛАХ','INSTALL APP':'СУУЛГАХ',
+ 'Account':'Данс','XP':'XP','Market Watch':'Market Watch','Live prices of the assets you can trade':'Арилжаалж болох хөрөнгийн бодит цагийн үнэ','Symbols':'Symbol-ууд','Ticks':'Тикүүд','Symbol':'Symbol','Bid':'Bid','Ask':'Ask','Spread':'Спред',
+ 'Navigator':'Навигатор','Lesson drills, indicators and practice scenarios':'Хичээлийн дасгал, индикатор ба дадлагын сценари','Academy Drills · 10 lessons':'Академийн дасгал · 10 хичээл','Indicators':'Индикаторууд','Trading Styles / Scenarios':'Арилжааны хэв маяг / Сценари',
+ 'Exponential moving averages':'Экспоненциал хөдөлгөөнт дундаж','Stop-and-reverse dots · 0.02 / 0.2':'Зогсоод эргэх цэгүүд · 0.02 / 0.2','20 periods · 2σ':'20 үе · 2σ','Oscillator sub-window':'Осциллятор, доод цонх','AC histogram sub-window':'AC гистограм, доод цонх',
+ 'WHAT SHOULD I DO RIGHT NOW?':'ОДОО ЮУ ХИЙХ ВЭ?','DRILL COMPLETE':'ДАСГАЛ ДУУСЛАА','Show me':'Харуулах','Lesson':'Хичээл','Exit drill':'Дасгалаас гарах','Checkpoint':'Шалгалт',
+ 'One-Click Trade · buy or sell instantly at the price shown':'One-Click арилжаа · харагдаж буй үнээр шууд ав эсвэл зар','SL/TP auto':'SL/TP auto','COACH':'КОУЧ','explains what is happening, as it happens':'болж буй бүхнийг тэр дор нь тайлбарлана',
+ 'Press ▶ and I will narrate the market for you.':'▶ дар, би захыг чамд тайлбарлаж өгье.',
+ 'Balance:':'Үлдэгдэл:','Equity:':'Эквити:','Floating P/L:':'Хөвөгч P/L:','Margin:':'Маржин:','Free Margin:':'Чөлөөт маржин:','Margin Level:':'Маржины түвшин:','Tilt:':'Тилт:',
+ 'No open positions or pending orders.':'Нээлттэй позиц, хүлээгдэж буй захиалга алга.','one-click BUY/SELL on the chart, or':'график дээр one-click BUY/SELL, эсвэл','(F9) for limits and stops ·':'(F9): limit ба stop захиалга ·',
+ 'set SL/TP (type, pick on the chart, or drag the lines) ·':'SL/TP тавь (бич, графикаас сонго, эсвэл шугамыг чир) ·','size to 1% and execute.':'1%-иар хэмжээгээ тооцоод илгээ.',
+ 'Trade':'Арилжаа','Exposure':'Эрсдэл','History':'Түүх','Calendar':'Календарь','Journal':'Тэмдэглэл','Toolbox · your money, open trades, history and the news':'Хэрэгслийн самбар · мөнгө, нээлттэй арилжаа, түүх, мэдээ',
+ 'Performance review':'Гүйцэтгэлийн дүгнэлт','Progress lives in this browser only.':'Явц зөвхөн энэ хөтөчид хадгалагдана.','Reset all progress':'Бүх явцыг арилгах',
+ 'Progress & demo account':'Явц ба демо данс','Auto-saved in this browser':'Энэ хөтөчид автоматаар хадгалагдсан','Export backup (.json)':'Нөөц татах (.json)','Import a backup…':'Нөөц оруулах…','Reset demo account to $10,000':'Демо дансыг $10,000 болгох',
+ 'Click again to confirm the reset':'Баталгаажуулахын тулд дахин дар','Everything saves automatically. Reset clears the balance, open trades and pending orders; lessons, XP and trade history stay.':'Бүгд автоматаар хадгалагдана. Шинэчлэх нь үлдэгдэл, нээлттэй арилжаа, хүлээгдэж буй захиалгыг цэвэрлэнэ; хичээл, XP, арилжааны түүх хэвээр үлдэнэ.',
+ 'Capital at risk to stops':'Stop хүртэлх эрсдэлтэй хөрөнгө','Margin used':'Ашигласан маржин','Share of equity locked as margin.':'Маржинд түгжигдсэн эквитийн хувь.','Effective leverage':'Бодит хөшүүрэг','Gross notional ÷ equity. Above 3× one bad candle hurts.':'Нийт notional ÷ эквити. 3×-аас дээш бол нэг муу лаа өвтгөнө.',
+ 'Budget 6% of equity across everything open. No-stop positions count their full worst case.':'Нээлттэй бүх зүйлд эквитийн 6%-ийг төсөвлө. Stop-гүй позиц хамгийн муу хувилбараараа бүтэн тооцогдоно.',
+ 'Class':'Ангилал','Long lots':'Long лот','Short lots':'Short лот','Net notional':'Цэвэр notional','Margin':'Маржин','Risk to SL':'SL хүртэлх эрсдэл','% equity':'% эквити','Leverage':'Хөшүүрэг','Share of risk':'Эрсдэлийн хувь','Flat. No capital at risk.':'Позиц алга. Эрсдэлтэй хөрөнгө байхгүй.','no SL':'SL алга',
+ 'Trades':'Арилжаа','Win rate':'Ялалтын хувь','Net P&L':'Цэвэр P&L','Profit factor':'Profit factor','Avg result':'Дундаж үр дүн','Avg planned R:R':'Дундаж төлөвлөсөн R:R','Discipline':'Сахилга бат','Full performance review':'Гүйцэтгэлийн бүрэн дүгнэлт','No closed trades yet.':'Хаагдсан арилжаа одоохондоо алга.',
+ 'Closed':'Хаагдсан','Ticket':'Тасалбар','Type':'Төрөл','Volume':'Хэмжээ','Entry':'Орох','Exit':'Гарах','Profit':'Ашиг','Exit reason':'Гарсан шалтгаан','Grade':'Үнэлгээ','Price':'Үнэ','Time':'Цаг','buy':'buy','sell':'sell','none':'байхгүй','pending':'хүлээгдэж буй',
+ 'Save':'Хадгалах','Cancel':'Цуцлах','Pending orders':'Хүлээгдэж буй захиалга','Close all positions':'Бүх позицийг хаах','Journal is empty.':'Тэмдэглэл хоосон байна.',
+ 'In':'Үлдсэн','Cur':'Валют','Impact':'Нөлөө','Event':'Үйл явдал','Actual':'Бодит','Forecast':'Таамаг','Previous':'Өмнөх','Moves':'Хөдөлгөнө','Skip to':'Алгасах','released':'гарсан',
+ 'High-impact releases widen spreads a minute before, then hit every listed symbol with a gap and a volatility spike. Stops fill at the gapped price.':'Нөлөө ихтэй мэдээ гарахаас нэг минутын өмнө спред тэлж, дараа нь жагсаасан бүх symbol-д gap ба огцом хэлбэлзэл үүсгэдэг. Stop-ууд gap-ийн үнээр биелнэ.',
+ 'Market':'Market','Limit':'Limit','Stop':'Stop','SELL · BID':'SELL · BID','BUY · ASK':'BUY · ASK','Volume (lots)':'Хэмжээ (лот)','Stop-loss':'Stop-loss','Take-profit':'Take-profit','Honest mindset check':'Сэтгэл байдлаа шударгаар үнэл',
+ 'Calm':'Тайван','Confident':'Итгэлтэй','Bored':'Уйдсан','FOMO':'FOMO','Revenge':'Өшөө','SL 1.5× ATR':'SL 1.5× ATR','TP 2R':'TP 2R','Size to 1%':'1%-ийн хэмжээ',
+ 'Notional':'Notional','Risk':'Эрсдэл','Risk %':'Эрсдэл %','Open risk':'Нээлттэй эрсдэл','Stop-out ≈':'Stop-out ≈','Costs':'Зардал','Limit price':'Limit үнэ','Stop price':'Stop үнэ','spot':'spot','scenario':'сценари',
+ 'Plan the trade: order type, size, stop-loss and target. The meter shows how much of your account is at risk.':'Арилжаагаа төлөвлө: захиалгын төрөл, хэмжээ, stop-loss ба target. Хэмжүүр дансны хэдэн хувь эрсдэлд байгааг харуулна.',
+ 'Tilt lockout: order entry frozen. Step away from the screen.':'Тилт түгжээ: захиалга хаагдсан. Дэлгэцнээс түр холд.','Scenario finished. Replay it or pick another market.':'Сценари дууссан. Дахин тогло эсвэл өөр зах сонго.',
+ 'Unlocks at Academy Lesson 6':'Академийн 6-р хичээлээс нээгдэнэ','below ask':'Ask-аас доош','above bid':'Bid-ээс дээш','above ask':'Ask-аас дээш','below bid':'Bid-ээс доош',
+ 'Fix the order':'Захиалгаа засах','Send it anyway · −20 XP · +tilt':'Ямартай ч илгээх · −20 XP · +тилт','Losses to halve account':'Дансыг хагаслах алдагдал','After 8 straight losses':'8 дараалсан алдагдлын дараа','Gain to recover':'Нөхөхөд хэрэгтэй өсөлт',
+ 'Reset to $10,000':'$10,000 болгох','Open performance review':'Гүйцэтгэлийн дүгнэлт нээх','Reckless trades':'Сахилгагүй арилжаа','P&L from rule breaks':'Дүрэм зөрчсөнөөс P&L',
+ 'Replay':'Дахин тоглох','Back to BTC/USDT live':'BTC/USDT live руу буцах','Next scenario':'Дараагийн сценари','Avg grade':'Дундаж үнэлгээ',
+ 'Result':'Үр дүн','Max adverse (MAE)':'Хамгийн их сөрөг (MAE)','Max favorable (MFE)':'Хамгийн их эерэг (MFE)','no stop':'stop-гүй',
+ 'Stop at entry':'Орохдоо stop','Risk ≤ 2%':'Эрсдэл ≤ 2%','Planned R:R ≥ 1.5':'Төлөвлөсөн R:R ≥ 1.5','No rule breaks':'Дүрмийн зөрчилгүй','Executed the plan':'Төлөвлөгөөгөө биелүүлсэн',
+ 'Skip tour':'Алгасах','Next':'Дараах','Back':'Буцах','Finish':'Дуусгах',
+ 'Scenario:':'Сценари:','Scenario ended':'Сценари дууссан','BINANCE · real':'BINANCE · бодит','sim':'sim','running':'явж байна',
+ 'Practice simulator · synthetic prices':'Дадлагын симулятор · загварчилсан үнэ','Real Binance prices · streaming':'Binance-ийн бодит үнэ · шууд урсгал','Real Binance prices · polling (WebSocket blocked)':'Binance-ийн бодит үнэ · давтан татаж байна (WebSocket хаалттай)',
+ 'Connecting to Binance…':'Binance-тай холбогдож байна…','OFFLINE SIM · Binance unreachable, simulated prices':'OFFLINE SIM · Binance холбогдохгүй, загварчилсан үнэ',
+ 'Ten lessons in four stages, from absolute zero. Each lesson: a plain-English explanation, a visual you can play with, a drill on the live terminal, and one checkpoint question that unlocks the next lesson.':'Тэгээс эхэлсэн, дөрвөн үе шаттай арван хичээл. Хичээл бүрт: энгийн тайлбар, оролдож үзэх дүрслэл, бодит терминал дээрх дасгал, дараагийн хичээлийг нээх нэг шалгалтын асуулт.',
+ 'Size every trade from the stop. Stress-test your edge against a thousand parallel lives before the market does it for free.':'Арилжаа бүрийн хэмжээг stop-оос тооцоол. Зах зээл үнэгүй шалгахаас өмнө давуу талаа мянган зэрэгцээ амьдрал дээр шалга.',
+ 'Every closed terminal trade, graded on process, not outcome. This is where your edge, or your leak, shows up.':'Терминалын хаагдсан арилжаа бүр үр дүнгээр биш, процессоор үнэлэгдэнэ. Давуу тал эсвэл сул тал чинь энд л харагдана.',
+ 'Key words':'Түлхүүр үгс','Visual explanation':'Дүрслэл','Your 3 steps':'Чиний 3 алхам','Explore the visual explanation':'Дүрслэлийг судлах','Answer the checkpoint':'Шалгалтад хариулах','Terminal drill':'Терминал дасгал',
+ 'Start the drill in the terminal':'Терминал дээр дасгалыг эхлүүлэх','Replay the drill in the terminal':'Терминал дээр дасгалыг давтах','Checkpoint · unlocks your graduation':'Шалгалт · төгсөлтийг чинь нээнэ','Checkpoint passed':'Шалгалт давлаа',
+ 'All 10 lessons complete. Keep practising in the terminal: process over outcome.':'10 хичээл бүгд дууслаа. Терминал дээр дадлагаа үргэлжлүүл: үр дүнгээс процесс чухал.',
+ 'Not quite. Re-read the explanation, play with the visual, then try again.':'Арай биш. Тайлбарыг дахин уншаад, дүрслэлтэй оролдоод, дахин үзээрэй.',
+ /* labs */
+ 'Steady climb':'Тогтвортой өсөлт','Spike & rejection':'Огцом өсөлт ба няцаалт','Sell-off':'Огцом зарагдалт','Indecision':'Шийдэмгүй байдал','Hammer':'Hammer (алх)','Time inside the candle':'Лаан доторх цаг','Candle':'Лаа','Green · up':'Ногоон · өсөлт','Red · down':'Улаан · уналт',
+ 'Still forming: the close is not final until the time is up. Keep sliding.':'Үүсэж байна: хугацаа дуусах хүртэл хаалт эцсийнх биш. Гулсуулсаар бай.',
+ 'Buyers were in control the whole time: a tall green body with small wicks.':'Худалдан авагчид бүх хугацаанд хяналтандаа байсан: жижиг сүүлтэй өндөр ногоон бие.',
+ 'Buyers pushed it up to the high, then sellers slammed it back down. The long upper wick is a rejection.':'Худалдан авагчид оргил хүртэл түлхсэн ч худалдагчид буцааж унагасан. Дээшээ урт сүүл бол няцаалт.',
+ 'Sellers won: it closed far below the open. A tall red body.':'Худалдагчид ялсан: нээлтээс хол доор хаагдсан. Өндөр улаан бие.',
+ 'Up a lot, down a lot, and it closed where it started. This is a "doji": nobody won.':'Их өсөөд, их унаад, эхэлсэн газраа хаагдсан. Үүнийг "doji" гэдэг: хэн ч ялаагүй.',
+ 'Sellers dumped it early, buyers bought the dip hard and closed it higher. The long lower wick shows buyers defending.':'Худалдагчид эрт хаясан ч худалдан авагчид уналтыг хүчтэй авч, дээгүүр хаасан. Доошоо урт сүүл худалдан авагчдын хамгаалалтыг харуулна.',
+ 'EVERY TRADE (TICKS)':'АРИЛЖАА БҮР (ТИК)','THE CANDLE':'ЛАА','open':'нээлт',
+ 'EUR/USD · busy':'EUR/USD · идэвхтэй','BTC · busy crypto':'BTC · идэвхтэй крипто','Memecoin · thin':'Мемкойн · нимгэн','Normal':'Хэвийн','News moment':'Мэдээний мөч','Your trade size':'Арилжааны хэмжээ',
+ 'Bid · you sell at':'Bid · чиний зарах үнэ','Ask · you buy at':'Ask · чиний авах үнэ','Instant round-trip loss':'Шууд авч-зарахад алдах дүн','← you BUY here':'← чи энд BUY хийнэ','← you SELL here':'← чи энд SELL хийнэ',
+ 'Market buy':'Market buy','Buy limit 100':'Buy limit 100','Buy stop 110':'Buy stop 110','waiting':'хүлээж байна',
+ 'Maker (limit) orders usually pay ~0.02%; taker (market/stop) orders ~0.05%. Over hundreds of trades that gap is your edge.':'Maker (limit) захиалга ихэвчлэн ~0.02%, taker (market/stop) ~0.05% төлдөг. Хэдэн зуун арилжаанд энэ зөрүү чиний давуу тал болно.',
+ 'Stop-loss distance':'Stop-loss-ын зай','Take-profit distance':'Take-profit-ын зай','Risk (1R)':'Эрсдэл (1R)','Reward':'Ашиг','Reward : risk':'Ашиг : эрсдэл','Win rate needed to break even':'Тэнцэхэд шаардлагатай ялалтын хувь','ENTRY':'ОРОХ','risk 1R':'эрсдэл 1R',
+ 'Risk per trade (% of account)':'Арилжаа тутмын эрсдэл (дансны %)','Stop distance (% from entry)':'Stop-ын зай (орох үнээс %)','Account ($)':'Данс ($)','Money at risk':'Эрсдэлтэй мөнгө','Position size':'Позицийн хэмжээ','Works out as leverage':'Хөшүүргээр бол','After 10 straight losses':'10 дараалсан алдагдлын дараа',
+ 'Size = money at risk ÷ stop distance. The wider the stop, the smaller the position.':'Хэмжээ = эрсдэлтэй мөнгө ÷ stop-ын зай. Stop өргөн байх тусам позиц жижиг.','1% rule':'1%-ийн дүрэм','losses in a row → 10':'дараалсан алдагдал → 10',
+ 'Long':'Long','Short':'Short','$10,000 notional · 0.5% maintenance':'$10,000 notional · 0.5% хадгалах маржин','Mark price':'Mark үнэ','Margin posted':'Тавьсан маржин','Equity':'Эквити','Liquidation price':'Liquidation үнэ','Fuse length':'Фитилийн урт',
+ 'Price move after you buy':'Авсны дараах үнийн хөдөлгөөн','Leverage on the perp':'Perp-ийн хөшүүрэг','Days held':'Барьсан өдөр','Funding assumed at +0.01% every 8 hours: longs pay shorts.':'Funding 8 цаг тутам +0.01% гэж үзэв: long-ууд short-уудад төлнө.',
+ 'Spot · you own the coin':'Spot · зоос чинийх','long only, no leverage':'зөвхөн long, хөшүүрэггүй','bets on up':'өснө гэж бооцоо','bets on down':'унана гэж бооцоо','LIQUIDATED':'LIQUIDATED',
+ 'Perp liquidation distance':'Perp-ийн liquidation хүртэлх зай','Funding paid by the long':'Long-ийн төлсөн funding','Can spot be liquidated?':'Spot liquidation болох уу?','Never':'Хэзээ ч үгүй',
+ '1 · Pool & slippage':'1 · Pool ба slippage','2 · Rug-pull scanner':'2 · Rug-pull шалгагч','0.3% LP fee · launch price 1.00':'0.3% LP шимтгэл · нээлтийн үнэ 1.00','Your buy':'Чиний худалдан авалт','Tokens out':'Авах токен','Avg fill vs spot':'Дундаж биелэлт ба spot','Spot after':'Дараах spot','Instant round trip':'Шууд авч-зарах',
+ 'before':'өмнө','after your buy':'авалтын дараа','USD reserve →':'USD нөөц →','token reserve':'токен нөөц','concentrated':'төвлөрсөн','Dev':'Dev','Snipers':'Снайпер','Top 10':'Топ 10','Rest':'Бусад',
+ 'Tap every attribute you consider a red flag.':'Улаан дохио гэж үзсэн шинж бүр дээр дар.','LP status':'LP төлөв','Unlocked':'Түгжээгүй','Mint authority':'Mint эрх','Active':'Идэвхтэй','Freeze authority':'Freeze эрх','Top 10 holders':'Топ 10 эзэмшигч','Dev wallet':'Dev хэтэвч',
+ 'Sniper bundles at launch':'Нээлтийн sniper багц','Buy / sell tax':'Авах / зарах татвар','Socials':'Сошиал','X account, 3 days old':'X хаяг, 3 хоногийн настай','Burned':'Шатаасан','Revoked':'Цуцалсан','Active community, 9 days':'Идэвхтэй нийгэмлэг, 9 хоног','None':'Байхгүй','Locked 7 days':'7 хоног түгжсэн','Website + X':'Вэбсайт + X',
+ 'Ape in':'Ape in','Pass':'Алгасах','Correct call.':'Зөв шийдвэр.','Wrong call.':'Буруу шийдвэр.','Next token':'Дараагийн токен','Run the scanner again':'Шалгагчийг дахин ажиллуулах',
+ 'White edge = red flag caught · light gray = flag you missed · dark = false alarm.':'Цагаан хүрээ = барьсан улаан дохио · цайвар саарал = алдсан дохио · бараан = худал түгшүүр.',
+ 'Rugged 41 minutes later. Dev pulled the LP: −98%.':'41 минутын дараа rug болсон. Dev LP-г татсан: −98%.','Survived. Chopped −30% to +180% over the week: market risk, not contract risk.':'Амьд үлдсэн. Долоо хоногт −30%-аас +180% хооронд хэлбэлзсэн: энэ гэрээний биш, зах зээлийн эрсдэл.',
+ 'Slow rug. Bundled snipers sold into every bounce: −85% in 6 hours.':'Удаан rug. Багц snipers сэргэлт бүрт зарсан: 6 цагт −85%.','Honeypot. Buys worked, sells hit a 25% tax and then got frozen.':'Honeypot. Авалт ажилласан, зарахад 25% татвар тавиад дараа нь хөлдөөсөн.',
+ 'You read contracts before charts. That alone puts you ahead of most of the trenches.':'Чи графикаас өмнө гэрээг уншдаг. Энэ л чамайг ихэнх хүнээс урд гаргана.','Rugs are pattern recognition. Review the red flags and run it again.':'Rug танихад хэв маяг таних хэрэгтэй. Улаан дохионуудыг давтаад дахин ажиллуул.',
+ 'Taker 0.05%':'Taker 0.05%','Maker 0.02%':'Maker 0.02%','Maker rebate':'Maker буцаан олголт','per side':'тал бүрт','Target':'Target','Trades per day':'Өдөрт хийх арилжаа','Gross edge':'Нийт давуу тал','Fees + spread':'Шимтгэл + спред','Net edge':'Цэвэр давуу тал','Net per trade':'Арилжаа тутмын цэвэр','Breakeven win rate':'Тэнцэх ялалтын хувь','Month (20 days)':'Сар (20 өдөр)',
+ 'Bull':'Өсөх','Range':'Хүрээ','Bear':'Унах','read ✓':'зөв ✓','re-read':'дахин унш','Confluence':'Нийцэл','Read all three timeframes.':'Гурван цагийн хүрээг бүгдийг унш.',
+ 'A+ setup: HTF uptrend, 4H pullback into value, 15m trigger in the HTF direction. Full planned risk.':'A+ setup: том хүрээ өсөх тренд, 4H үнэ цэнэ рүү буцалт, 15m дохио том хүрээний чиглэлд. Төлөвлөсөн эрсдэлээ бүтнээр.',
+ 'Your reads conflict. Conflicting timeframes = half size or no trade.':'Уншлага чинь зөрчилдөж байна. Зөрчилтэй цагийн хүрээ = хагас хэмжээ эсвэл арилжаагүй.',
+ /* risk lab */
+ 'Clear Academy Stage 2: Never Blow Up':'Академийн 2-р үе шатыг дуусга: Хэзээ ч дампуурахгүй','Pass the ruin drill below':'Доорх дампуурлын дасгалыг дав','Survival License granted':'Амьд үлдэх үнэмлэх олгогдсон','Survival License: prove you can survive':'Амьд үлдэх үнэмлэх: амьд үлдэж чадна гэдгээ батал',
+ 'Position sizer':'Позицийн хэмжээ тооцогч','Crypto / stocks':'Крипто / хувьцаа','Forex':'Forex','Index':'Индекс','Risk (%)':'Эрсдэл (%)','Max loss at stop':'Stop дахь дээд алдагдал','Units':'Ширхэг','Implied lev':'Тооцоот хөшүүрэг','Lots':'Лот','Contracts':'Гэрээ','$ per point per contract':'Гэрээ тутмын нэг пунктийн $','$ / pip':'$ / пипс',
+ 'Need account, risk % and a stop that differs from entry.':'Данс, эрсдэлийн % ба орох үнээс өөр stop хэрэгтэй.',
+ 'Risk of ruin':'Дампуурлын эрсдэл','1,000 parallel traders · compounding':'1,000 зэрэгцээ трейдер · нийлмэл өсөлт','"Risk 10%, make it"':'"10% эрсдэлд, ол"','Disciplined 1%':'Сахилгатай 1%','Scalper 62% / 0.8R':'Скальпер 62% / 0.8R','No edge, 2%':'Давуу талгүй, 2%',
+ 'Risk per trade':'Арилжаа тутмын эрсдэл','Ruin = drawdown of':'Дампуурал = уналт','Expectancy':'Expectancy','Median outcome':'Медиан үр дүн','Unlucky 5%':'Азгүй 5%','Typical worst streak':'Ердийн хамгийн муу цуваа','Full Kelly':'Бүтэн Kelly','no edge':'давуу талгүй',
+ 'Band = 5th–95th percentile · bright line = median · faint lines = individual traders · dashed = ruin. Log scale.':'Зурвас = 5–95-р перцентиль · тод шугам = медиан · бүдэг шугам = тус тусын трейдер · тасархай = дампуурал. Лог шкал.',
+ 'These settings survive: ≤2% risk, positive edge, under 5% ruin.':'Эдгээр тохиргоо амьд үлдэнэ: ≤2% эрсдэл, эерэг давуу тал, 5%-иас бага дампуурал.','Ruin drill already passed.':'Дампуурлын дасгалыг аль хэдийн давсан.','Drill: get risk ≤ 2%, expectancy positive and ruin under 5%.':'Дасгал: эрсдэл ≤ 2%, expectancy эерэг, дампуурал 5%-иас бага болго.',
+ 'Resets':'Шинэчлэлт','Equity curve':'Эквитийн муруй','white = disciplined · gray = reckless':'цагаан = сахилгатай · саарал = сахилгагүй','Coach read':'Коучийн дүгнэлт','Autopsy grades':'Задлан шинжилгээний үнэлгээ','Rule breaks':'Дүрмийн зөрчил',
+ 'Mindset vs outcome':'Сэтгэл байдал ба үр дүн','Mindset':'Сэтгэл байдал','Win %':'Ялалт %','Net':'Цэвэр','Trade log':'Арилжааны бүртгэл','Side':'Тал','Lev':'Хөшүүрэг','MFE':'MFE','P&L':'P&L','Flags':'Зөрчил','clean':'цэвэр','Clear journal':'Тэмдэглэл цэвэрлэх',
+ 'Click again to delete every trade':'Бүх арилжааг устгахын тулд дахин дар','Click again: wipes XP, lessons, journal, balance':'Дахин дар: XP, хичээл, тэмдэглэл, үлдэгдлийг арилгана','Closed terminal trades plot here':'Терминалын хаагдсан арилжаа энд зурагдана',
+ 'No trades yet. Open the Terminal and take three disciplined trades: stop set, ≤2% risk, honest mindset tag.':'Арилжаа одоохондоо алга. Терминалаа нээгээд сахилгатай гурван арилжаа хий: stop тавьсан, ≤2% эрсдэл, сэтгэл байдлаа шударга тэмдэглэсэн.',
+ /* tooltips and labels (attributes) */
+ 'Show / hide Market Watch and Navigator':'Market Watch ба Навигаторыг харуулах / нуух','Toggle sidebar':'Хажуугийн самбар','Mode':'Горим','Guide mode: plain-English subtitles, hover explanations and a step-by-step helper':'Заавар горим: энгийн тайлбар, хулгана аваачихад гарах тайлбар, алхам алхмаар туслагч',
+ 'Price source: live Binance or simulator':'Үнийн эх сурвалж: бодит Binance эсвэл симулятор','Quick switch: symbol or scenario':'Хурдан солих: symbol эсвэл сценари','Switch symbol or scenario':'Symbol эсвэл сценари солих','Candlesticks':'Лаан график','Line chart':'Шугаман график',
+ 'Zoom in (+)':'Томруулах (+)','Zoom in':'Томруулах','Zoom out (−)':'Жижигрүүлэх (−)','Zoom out':'Жижигрүүлэх','Auto-scroll: keep the newest candle in view':'Автомат гүйлгэлт: хамгийн шинэ лааг харагдуулна','Auto scroll':'Автомат гүйлгэлт',
+ 'Crosshair: read the exact price and time; drag to measure a move':'Загалмай: яг үнэ, цагийг унш; чирж хөдөлгөөнийг хэмж','Crosshair':'Загалмай','Draw a support/resistance line: then click on the chart':'Дэмжлэг/эсэргүүцлийн шугам зурах: дараа нь график дээр дар','Horizontal line':'Хэвтээ шугам',
+ 'Delete every line you drew on this market':'Энэ зах дээр зурсан бүх шугамыг устгах','Delete drawings':'Зургийг устгах','Pause the market (Space)':'Захыг зогсоох (Space)','Play or pause simulation':'Симуляцийг тоглуулах эсвэл зогсоох','Play: let prices move (Space)':'Тоглуулах: үнийг хөдөлгөх (Space)',
+ 'Step: fast-forward to the end of the current candle (N)':'Алхам: одоогийн лааны төгсгөл хүртэл гүйлгэх (N)','Step one candle':'Нэг лаа алхах','Real time':'Бодит цаг','5× speed':'5× хурд','20× speed':'20× хурд',
+ 'Coach overlay: narrates what is happening on the chart in plain English':'Коуч: график дээр юу болж байгааг энгийн үгээр тайлбарлана','Guided tour: what every panel on this screen does':'Танилцуулга: энэ дэлгэцийн самбар бүр юу хийдэг вэ','Guided tour':'Танилцуулга',
+ 'Show or hide the One-Click buy/sell panel on the chart':'График дээрх One-Click авах/зарах самбарыг харуулах эсвэл нуух','New Order window (F9): limit and stop orders, exact stop-loss, size to 1%':'Шинэ захиалгын цонх (F9): limit ба stop захиалга, яг stop-loss, 1%-ийн хэмжээ',
+ 'Save / Reset: export or import a backup, or reset the demo account to $10,000':'Хадгалах / шинэчлэх: нөөц татах, оруулах, эсвэл демо дансыг $10,000 болгох','Save, export, import or reset':'Хадгалах, татах, оруулах эсвэл шинэчлэх',
+ 'Install App: open Trading Lab in its own window, from your dock or Start menu':'Апп суулгах: Trading Lab-ийг Dock эсвэл Start цэснээс тусдаа цонхонд нээ','Install Trading Lab as a desktop app':'Trading Lab-ийг компьютерийн апп болгож суулгах',
+ 'Simulation clock: the time inside the simulated market':'Симуляцийн цаг: загварчилсан зах доторх цаг','Price source':'Үнийн эх сурвалж','Real prices and candles from Binance (BTC, ETH, SOL, DOGE). Trades stay simulated.':'Binance-ийн бодит үнэ ба лаа (BTC, ETH, SOL, DOGE). Арилжаа симуляц хэвээр.',
+ 'Synthetic practice markets and scripted scenarios':'Загварчилсан дадлагын зах ба скрипттэй сценари','Start this lesson drill on the terminal':'Энэ хичээлийн дасгалыг терминал дээр эхлүүлэх','Locked: pass the previous lesson checkpoint first':'Түгжээтэй: эхлээд өмнөх хичээлийн шалгалтыг дав',
+ 'Locked: pass the previous checkpoint first':'Түгжээтэй: эхлээд өмнөх шалгалтыг дав','Locked: reach Academy Lesson 8 (Memecoins)':'Түгжээтэй: Академийн 8-р хичээлд (Мемкойн) хүр',
+ 'Click to remove from the chart':'Графикаас хасах','Click to add to the chart':'График дээр нэмэх','Highlight where to look':'Хаашаа харахыг тодруулах','Read the lesson in the Academy':'Хичээлийг Академид унших','Stop tracking this drill':'Энэ дасгалыг хянахаа зогсоох',
+ 'Sell at the bid':'Bid үнээр зарах','Less volume':'Хэмжээ багасгах','Volume (lots): how big the trade is':'Хэмжээ (лот): арилжаа хэр том вэ','Volume in lots':'Лотоор хэмжээ','More volume':'Хэмжээ нэмэх','Buy at the ask':'Ask үнээр авах',
+ 'Scroll to the live edge (End)':'Хамгийн шинэ лаа руу гүйлгэх (End)','Scroll to live edge':'Шинэ лаа руу гүйлгэх','Turn the coach off':'Коучийг унтраах','Drag to resize the Toolbox':'Хэрэгслийн самбарын хэмжээг чирж өөрчлөх','Margin level · stop-out at 50%':'Маржины түвшин · 50%-д stop-out',
+ 'High impact':'Нөлөө их','Medium impact':'Нөлөө дунд','Fast-forward the live clock to 10 s before this release':'Цагийг энэ мэдээнээс 10 секундын өмнө хүртэл гүйлгэх','Close (Esc)':'Хаах (Esc)','Close order window':'Захиалгын цонхыг хаах',
+ 'Click the chart to set':'Тавихын тулд график дээр дар','Pick stop on chart':'Stop-ыг графикаас сонгох','Pick target on chart':'Target-ыг графикаас сонгох','Pick price on chart':'Үнийг графикаас сонгох','Close mentor feedback':'Зөвлөгчийн үнэлгээг хаах',
+ 'Modify S/L and T/P':'S/L ба T/P өөрчлөх','Modify price, S/L, T/P':'Үнэ, S/L, T/P өөрчлөх','Modify':'Өөрчлөх','Close half the volume':'Хэмжээний талыг хаах','Close at market':'Зах зээлийн үнээр хаах','Close position':'Позиц хаах','Cancel order':'Захиалга цуцлах',
+ 'Close the tour':'Танилцуулгыг хаах','Close autopsy':'Задлан шинжилгээг хаах','Market Watch · live':'Market Watch · live','Scenarios · replay':'Сценари · дахин тоглолт','Collecting ticks…':'Тик цуглуулж байна…','Press play to stream ticks':'Тик урсгахын тулд ▶ дар',
+ 'Click the chart to place a horizontal S/R line · Esc cancels':'Хэвтээ S/R шугам тавихын тулд график дээр дар · Esc цуцална'
+}));
+const MN_P=[
+ [/^Trade \((\d+)\)$/,'Арилжаа ($1)'],[/^Lesson (\d+) of 10$/,'$1-р хичээл / 10'],[/^Lesson (\d+)( · passed)?$/,(m,k,p)=>`${k}-р хичээл${p?' · давсан':''}`],
+ [/^LESSON (\d+) DRILL$/,'$1-Р ХИЧЭЭЛИЙН ДАСГАЛ'],[/^Stage (\d+) · (.+)$/,'$1-р үе шат · $2'],[/^Finish Stage (\d+) first$/,'Эхлээд $1-р үе шатыг дуусга'],
+ [/^Checkpoint · unlocks Lesson (\d+)$/,'Шалгалт · $1-р хичээлийг нээнэ'],[/^Next · Lesson (\d+): (.+)$/,'Дараах · $1-р хичээл: $2'],[/^TOUR (\d+) \/ (\d+)$/,'ТАНИЛЦУУЛГА $1 / $2'],
+ [/^(\d+) \/ 10 lessons · (\d+) \/ 10 drills$/,'$1 / 10 хичээл · $2 / 10 дасгал'],[/^Terminal drill · (\d+) tasks$/,'Терминал дасгал · $1 даалгавар'],
+ [/^(running · )?drill (✓|—) · checkpoint (✓|—)$/,(m,r,a,b)=>`${r?'явж байна · ':''}дасгал ${a} · шалгалт ${b}`],
+ [/^(\d) · (Place a trade|Set a stop-loss|Manage risk)$/,(m,n,s)=>`${n} · ${{'Place a trade':'Арилжаа нээх','Set a stop-loss':'Stop-Loss буюу алдагдал зогсоох цэг тавих','Manage risk':'Эрсдэлээ хянах'}[s]}`],
+ [/^Tilt (\d+)$/,'Тилт $1'],[/^Lv (\d+)$/,'Түвшин $1'],[/^(\d+) ticks$/,'$1 тик'],
+ [/^spread (.+?)( pts)? · fee (.+?)% per side$/,(m,a,p,f)=>`спред ${a}${p?' пункт':''} · шимтгэл тал бүрт ${f}%`],
+ [/^Place (Buy|Sell) (Limit|Stop) (.+)$/,'Байршуулах · $1 $2 $3'],[/^Scenario (\d+)\/(\d+)$/,'Сценари $1/$2'],
+ [/^(.+) · (M1|M5|M15|H1|H4|D1)( · running)?$/,(m,a,b,r)=>`${a} · ${b}${r?' · явж байна':''}`],
+ [/^Auto-saved in this browser · (.+)$/,'Энэ хөтөчид автоматаар хадгалсан · $1'],[/^(\d+) s of 60$/,'60-аас $1 сек'],
+ [/^Source: (.+)\. Click to switch between real Binance prices and the practice simulator\.$/,(m,a)=>`Эх сурвалж: ${trText(a)}. Binance-ийн бодит үнэ ба дадлагын симуляторын хооронд солихын тулд дар.`],
+ [/^(.+?)( · (\d+) parked trades?)$/,(m,a,b,n)=>`${trText(a)} · ${n} түр хадгалсан арилжаа`],
+ [/^(\w+): each candle = (.+)$/,'$1: лаа бүр = $2'],[/^This scenario's data starts at (\w+)$/,'Энэ сценарийн өгөгдөл $1-ээс эхэлнэ'],
+ [/^(.+) · click to chart, double-click for a new order$/,(m,a)=>`${trText(a)} · дарж график нээ, давхар дарж шинэ захиалга өг`],
+ [/^(.+) · Locked: reach Academy Lesson 8 \(Memecoins\)$/,(m,a)=>`${trText(a)} · Түгжээтэй: Академийн 8-р хичээлд (Мемкойн) хүр`],
+ [/^(.+) · scripted replay$/,'$1 · скрипттэй дахин тоглолт'],[/^Grade (.+)$/,'Үнэлгээ $1'],[/^(\d+) position\(s\) without a stop$/,'stop-гүй $1 позиц'],
+ [/^token (\d) \/ 4 · score (\d)$/,'токен $1 / 4 · оноо $2'],[/^· (\d+) (min|h|days) old · MC (.+) · LP (.+)$/,(m,n,u,mc,lp)=>`· ${n} ${{min:'минутын',h:'цагийн',days:'хоногийн'}[u]} настай · MC ${mc} · LP ${lp}`],
+ [/^3 disciplined terminal trades \((\d)\/3\)$/,'Терминалд сахилгатай 3 арилжаа ($1/3)'],[/^([\d.]+)% supply$/,'нийлүүлэлтийн $1%'],[/^filled (.+)$/,'биелсэн $1'],
+ [/^(\d+) days$/,'$1 өдөр'],[/^(\S+)% of margin$/,'маржины $1%'],[/^(\S+) pips$/,'$1 пипс'],[/^(\S+) pts$/,'$1 пункт'],[/^(\S+) notional$/,'$1 notional'],
+ [/^(.+) \(locked\)$/,(m,a)=>`${trText(a)} (түгжээтэй)`],[/^reward (\S+)R$/,'ашиг $1R'],[/^spread (\S+)%$/,'спред $1%'],
+ [/^Click the chart to set the (stop-loss|take-profit|pending price) · Esc cancels$/,(m,a)=>`${{'stop-loss':'Stop-loss','take-profit':'Take-profit','pending price':'Хүлээгдэж буй үнэ'}[a]} тавихын тулд график дээр дар · Esc цуцална`],
+ [/^Next · Lesson (\d+)$/,'Дараах · $1-р хичээл']];
+const TRT=new Map();
+function trText(v){const k=v.replace(/\s+/g,' ').trim();if(!k)return v;let r=TRT.get(k);
+ if(r===undefined){r=MN_D.get(k);if(r===undefined){for(const[re,rp]of MN_P){if(re.test(k)){r=k.replace(re,rp);break}}}if(r===undefined)r=trMsg(k);if(TRT.size>4000)TRT.clear();TRT.set(k,r)}
+ if(r===k)return v;const a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];return a+r+b}
+const I18A=['title','data-tip','aria-label','placeholder','label'];
+const LATIN=/[A-Za-z]{2}/,CYR=/[Ѐ-ӿ]/;
+function skipEl(e){return!e||e.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|CANVAS)$/.test(e.nodeName)||!!e.closest('[data-noi18n]')}
+function trNode(n){const v=n.nodeValue;if(!v||v===n.__mn||!LATIN.test(v))return;if(skipEl(n.parentNode))return;const t=trText(v);if(t!==v){n.__en=v;n.__mn=t;n.nodeValue=t}}
+function trAttr(e,a){const v=e.getAttribute(a);if(!v||!LATIN.test(v))return;if(a==='label'&&e.nodeName!=='OPTGROUP')return;if(skipEl(e))return;const m=e.__mnA||(e.__mnA={});if(m[a]&&m[a][1]===v)return;const t=trText(v);if(t!==v){m[a]=[v,t];e.setAttribute(a,t)}}
+function walk(root){if(!root)return;if(root.nodeType===3){trNode(root);return}if(root.nodeType!==1||skipEl(root))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n);
+ for(const a of I18A){if(root.hasAttribute&&root.hasAttribute(a))trAttr(root,a);root.querySelectorAll('['+a+']').forEach(e=>trAttr(e,a))}}
+function unwalk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.__mn!==undefined){if(n.nodeValue===n.__mn)n.nodeValue=n.__en;n.__mn=undefined}}
+ document.querySelectorAll('*').forEach(e=>{const m=e.__mnA;if(!m)return;for(const a in m){if(e.getAttribute(a)===m[a][1])e.setAttribute(a,m[a][0])}e.__mnA=null})}
+const I18O=new MutationObserver(recs=>{if(LANG!=='mn')return;for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(walk);else if(r.type==='characterData')trNode(r.target);else if(r.type==='attributes')trAttr(r.target,r.attributeName)}});
+function paintLang(){document.documentElement.lang=LANG;document.body.classList.toggle('mn',LANG==='mn');const b=$('#bLang');if(!b)return;
+ b.querySelectorAll('[data-lang]').forEach(s=>{const on=s.dataset.lang===LANG;s.classList.toggle('on',on)});b.setAttribute('aria-label',ML('Language: English. Switch to Mongolian','Хэл: Монгол. Англи хэл рүү солих'));
+ b.dataset.tip=ML('Language: EN | MN. One click switches every label, lesson, tooltip and coach message. Your choice is saved.','Хэл: EN | MN. Нэг товшилтоор бүх шошго, хичээл, тайлбар, коучийн мессеж солигдоно. Сонголт чинь хадгалагдана.')}
+function setLang(l){l=l==='en'?'en':'mn';if(l===LANG)return;LANG=l;S.lang=l;save();applyLangData();TRT.clear();TRC.clear();hideTip();
+ if(l==='en')unwalk();paintLang();CO.lines=[];$('#mentor').hidden=true;
+ renderHud();renderMW();renderNav();renderQSel();renderOC();if(T.ordOpen)renderOrd();renderDock(true);paintTb();paintSrc();NOW.h='';renderNow(true);paintCoach();
+ if(cur){renderTracks();renderPath();renderLesson()}if(rlBuilt||view==='risk'){renderLicense();renderJournal()}$('#aut').hidden=true;$('#mentor').innerHTML='';if($('#modal').hidden)$('#mbox').innerHTML='';if(!T.ordOpen)$('#ordp').innerHTML='';tipEl.innerHTML='';if(TI>=0)placeTour();else $('#tcard').innerHTML='';if(!$('#saveMenu').hidden)paintSave();
+ if(l==='mn')walk(document.body);if(S.coach)coach(ML('Coach in English. I will explain what happens on this chart.','Коуч монгол хэлээр ярина. Энэ график дээр юу болж байгааг тайлбарлая.'),0);toast(ML('Language: English','Хэл: Монгол'));fitTb()}
+$('#bLang').addEventListener('click',()=>setLang(LANG==='mn'?'en':'mn'));
+/* toolbar fit: compacts step by step until every control fits, in either language */
+const TBF=['f1','f2','f3','f4','f5'];
+function fitTb(){const t=$('#tb');if(!t)return;t.classList.remove(...TBF);for(const c of TBF){if(t.scrollWidth<=t.clientWidth+1)break;t.classList.add(c)}}
+function i18nBoot(){paintLang();if(LANG==='mn')walk(document.body);I18O.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18A});
+ fitTb();const ro=new ResizeObserver(()=>requestAnimationFrame(fitTb));['#tb','#hud','#bInstall','#modes','#tctl'].forEach(q=>{const e=$(q);if(e)ro.observe(e)})}
+
 /* ============ boot ============ */
 for(const s of SYMS)FEEDS[s.id]=mkLive(s);
 evInit();
@@ -2127,7 +2704,7 @@ say('c','<b>Terminal online.</b> Real Binance prices for BTC, ETH, SOL and DOGE 
 {const n=T.pos.length+T.parked.length;if(n||S.journal.length)say('c',`<b>Progress restored.</b> ${money(S.balance)} balance${n?`, ${n} open trade${n>1?'s':''}`:''}, ${S.journal.length} closed trade${S.journal.length===1?'':'s'}.`)}
 route();if(view==='terminal')startLive();paintTb();renderNow(true);requestAnimationFrame(frame);
 if(!S.toured)setTimeout(()=>{if(view==='terminal'&&TI<0)tour(0)},900);
-paintSrc();if(S.src==='live')goLive(true);
+paintSrc();if(S.src==='live')goLive(true);i18nBoot();
 setInterval(bnPump,250);setInterval(()=>{save();paintSave()},5000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 }
 </script>
@@ -2135,7 +2712,7 @@ setInterval(bnPump,250);setInterval(()=>{save();paintSave()},5000);addEventListe
 /* PWA: install button + service worker. Separate from the app so it can never affect the terminal. */
 (()=>{const btn=document.getElementById('bInstall');let deferred=null;
  const installed=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true;
- const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2800)};
+ const note=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=window.__trMsg?window.__trMsg(m):m;t.classList.add('on');clearTimeout(note.h);note.h=setTimeout(()=>t.classList.remove('on'),2800)};
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=installed()});
  btn.addEventListener('click',async()=>{if(!deferred){btn.hidden=true;return}const e=deferred;deferred=null;btn.hidden=true;
   try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')note('Installing Trading Lab…')}catch(err){}});
