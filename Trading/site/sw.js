@@ -1,7 +1,7 @@
 /* Trading Lab service worker: makes the app installable and opens it offline.
    Only same-origin files are cached. Binance prices and Google Fonts always go to the network. */
-const CACHE = 'tradinglab-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'tradinglab-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

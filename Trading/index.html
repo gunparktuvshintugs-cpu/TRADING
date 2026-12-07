@@ -12,9 +12,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="TradingLab">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='20' y='20' width='472' height='472' rx='108' fill='%23000000' stroke='%23222222' stroke-width='12'/%3E%3Cpath d='M196 132v244' stroke='%23089981' stroke-width='14' stroke-linecap='round'/%3E%3Crect x='166' y='182' width='60' height='132' rx='6' fill='%23089981'/%3E%3Cpath d='M316 154v232' stroke='%23F23645' stroke-width='14' stroke-linecap='round'/%3E%3Crect x='286' y='230' width='60' height='118' rx='6' fill='%23F23645'/%3E%3Cpolyline points='120,352 196,270 262,312 390,172' fill='none' stroke='%23FFFFFF' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='390' cy='172' r='22' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" id="icoPng">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" id="icoApple">
+<script>
+/* App icon drawn on an offscreen canvas: same art as the SVG favicon, so tabs, shortcuts and installed apps never fall back to a letter. */
+(()=>{if(location.protocol==='file:'){const ml=document.querySelector('link[rel=manifest]');if(ml)ml.remove()}const draw=(n,mask)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');if(!x)return null;x.scale(n/512,n/512);
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  if(mask){x.fillStyle='#000000';x.fillRect(0,0,512,512);x.translate(256,256);x.scale(.8,.8);x.translate(-256,-256)}
+  rr(20,20,472,472,108);x.fillStyle='#000000';x.fill();x.lineWidth=12;x.strokeStyle='#222222';x.stroke();
+  x.lineCap='round';x.lineJoin='round';
+  const candle=(cx,w0,w1,by,bh,col)=>{x.strokeStyle=col;x.lineWidth=14;x.beginPath();x.moveTo(cx,w0);x.lineTo(cx,w1);x.stroke();x.fillStyle=col;rr(cx-30,by,60,bh,6);x.fill()};
+  candle(196,132,376,182,132,'#089981');candle(316,154,386,230,118,'#F23645');
+  x.strokeStyle='#FFFFFF';x.lineWidth=24;x.beginPath();x.moveTo(120,352);x.lineTo(196,270);x.lineTo(262,312);x.lineTo(390,172);x.stroke();
+  x.fillStyle='#FFFFFF';x.beginPath();x.arc(390,172,22,0,Math.PI*2);x.fill();
+  try{return c.toDataURL('image/png')}catch(e){return null}};
+ const I={p192:draw(192),p512:draw(512),m512:draw(512,true)};window.__TL_ICONS=I;
+ if(I.p192)document.getElementById('icoPng').href=I.p192;if(I.p512)document.getElementById('icoApple').href=I.p512})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2126,6 +2141,11 @@ setInterval(bnPump,250);setInterval(()=>{save();paintSave()},5000);addEventListe
   try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted')note('Installing Trading Lab…')}catch(err){}});
  addEventListener('appinstalled',()=>{deferred=null;btn.hidden=true;note('Trading Lab installed: open it from your apps')});
  const secure=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+ if(secure){const ml=document.querySelector('link[rel=manifest]'),I=window.__TL_ICONS||{};
+  fetch(ml.href,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(String(r.status))}).catch(()=>{if(!I.p512)return;const base=new URL('./',location.href).href;
+   const m={id:base,name:'Trading Lab',short_name:'TradingLab',description:'Monochrome trading academy and terminal.',start_url:base,scope:base,display:'standalone',background_color:'#000000',theme_color:'#000000',
+    icons:[{src:I.p192,sizes:'192x192',type:'image/png',purpose:'any'},{src:I.p512,sizes:'512x512',type:'image/png',purpose:'any'},{src:I.m512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+   ml.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))})}
  if('serviceWorker' in navigator&&secure)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 })();
 </script>
